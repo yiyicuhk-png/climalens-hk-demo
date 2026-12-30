@@ -1,8 +1,8 @@
-# ClimaLens HK (`v2.0.0`)
+# ClimaLens HK (`v2.1.0`)
 
 **Live CMIP6 Physical Climate Risk & ISSB IFRS S2 Disclosure Platform for Hong Kong & the Greater Bay Area.**
 
-> Version: **v2.0.0** (Production Live Open-Data Release · [Live Site](https://yiyicuhk-png.github.io/climalens-hk-demo/))
+> Version: **v2.1.0** (Minimalist Production UI · Live Open-Data Release · [Live Site](https://yiyicuhk-png.github.io/climalens-hk-demo/))
 
 ## Overview
 

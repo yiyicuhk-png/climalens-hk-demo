@@ -4,6 +4,13 @@ All notable changes to **ClimaLens HK** will be documented in this file.
 
 The format follows [Semantic Versioning](https://semver.org/).
 
+## [v2.1.0] - 2026-12-30
+
+### Changed (Minimalist UI Declutter)
+- **Radically Simplified Layout**: Removed redundant Hero telemetry cards, onboarding banners, multi-card KPI clutter, methodology walls, and pricing tables.
+- **Core Focus Only**: Unified clean white canvas with minimal navbar, centered single-column Hero, 1-row controls, and a clean 2-column workspace (interactive map + 1 unified summary card).
+- **On-Demand Details**: Moved custom coordinate inputs, batch CSV mode, and detailed CMIP6/DEM/JRC physical metrics into on-demand drawers and the IFRS S2 report modal.
+
 ## [v2.0.0] - 2026-12-30
 
 ### Added & Upgraded (Production Live Open-Data Release)
