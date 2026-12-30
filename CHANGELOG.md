@@ -4,6 +4,20 @@ All notable changes to **ClimaLens HK** will be documented in this file.
 
 The format follows [Semantic Versioning](https://semver.org/).
 
+## [v2.0.0] - 2026-12-30
+
+### Added & Upgraded (Production Live Open-Data Release)
+- **Live Authoritative Public API Integration (Zero Fake Numbers)**:
+  - **Open-Meteo CMIP6 Climate API (`EC_Earth3P_HR`, HighResMIP)**: Live coordinate queries comparing 2000–2014 baseline vs 2036–2050 projections for HKO-defined Very Hot Days (≥33°C), P99 extreme daily precipitation, and P99 peak wind speeds.
+  - **Copernicus DEM Elevation API**: Real ground elevation (meters) per coordinate combined with IPCC AR6 Hong Kong relative sea-level rise and HKO 100-year storm tide benchmarks.
+  - **Hong Kong Observatory (HKO) Open Data API**: Live Hong Kong temperature and active weather warning status in the navbar.
+  - **EU JRC Asia Flood Depth-Damage Curves** (*Huizinga et al., 2017, doi:10.2760/16510*): Occupancy-aware (`commercial`, `industrial`, `residential`) vulnerability curves driving financial CVaR.
+- **World-Class ClimateTech UI Redesign**:
+  - Dark Editorial Hero (Stripe / Linear / Watershed aesthetic) with a live science telemetry terminal card, paired with a crisp light analytical workbench.
+  - **Live Physical Telemetry Strip** & **Live API Provenance Tab** showing exact CMIP6 grid coordinates, latency, elevation, and literature citations.
+- **Batch CSV Portfolio Mode**:
+  - Upload custom CSV portfolios or run a 1-click live 5-asset Hong Kong portfolio test, with aggregated portfolio CVaR KPIs and CSV export.
+
 ## [v1.1.0-alpha] - 2026-12-30
 
 ### Added

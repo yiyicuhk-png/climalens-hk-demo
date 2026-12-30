@@ -3,369 +3,498 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClimaLens HK — 资产级气候物理风险量化与 ISSB IFRS S2 披露平台</title>
+  <title>ClimaLens HK v2.0 — 实时 CMIP6 气候物理风险量化与 ISSB IFRS S2 披露平台</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- 顶部极简导航 -->
+  <!-- 顶部深色极简机构导航栏（对标 Stripe / Linear / Watershed） -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#" class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
-          </svg>
+      <div class="nav-left">
+        <a href="#" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
+            </svg>
+          </span>
+          <span class="brand-text">ClimaLens<span>HK</span></span>
+        </a>
+        <span class="live-hko-pill" id="hkoLiveBadge" title="Hong Kong Observatory Open Data API">
+          <span class="pulse-dot"></span>
+          <span id="hkoLiveText">HKO Live · 连接中...</span>
         </span>
-        <span class="brand-text">ClimaLens<span>HK</span></span>
-        <span class="nav-tag">v1.0 MVP</span>
-      </a>
+      </div>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#workbench" data-i18n="nav.workbench">风险评估工作台</a>
-        <a href="#methodology" data-i18n="nav.methodology">科学方法论</a>
-        <a href="#pricing" data-i18n="nav.pricing">方案与定价</a>
+        <a href="#workbench" data-i18n="nav.workbench">实时评估工作台</a>
+        <a href="#science" data-i18n="nav.science">真实数据源与公式</a>
+        <a href="#pricing" data-i18n="nav.pricing">机构方案</a>
       </nav>
 
       <div class="nav-actions">
-        <button id="langToggle" class="btn-text" type="button">EN</button>
-        <button id="openContactNav" class="btn btn-secondary btn-sm" type="button" data-i18n="nav.demo">预约演示</button>
-        <a href="#workbench" class="btn btn-primary btn-sm" data-i18n="nav.start">开始评估</a>
+        <button id="langToggle" class="btn-nav-lang" type="button">EN</button>
+        <button id="openContactNav" class="btn btn-dark-ghost btn-sm" type="button" data-i18n="nav.demo">预约演示</button>
+        <a href="#workbench" class="btn btn-emerald btn-sm" data-i18n="nav.start">开始实时评估</a>
       </div>
     </div>
   </header>
 
-  <!-- 机构级极简 Hero -->
-  <section class="hero">
+  <!-- Dark Editorial Hero（世界顶级 ClimateTech / FinTech 视觉范式） -->
+  <section class="hero-dark">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+
     <div class="container hero-inner">
       <div class="hero-copy">
-        <div class="eyebrow-pill">
-          <span class="status-dot"></span>
-          <span data-i18n="hero.badge">对齐港交所 HKEX 附录 C2 及 ISSB IFRS S2 气候披露准则</span>
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span data-i18n="hero.badge">实时接入 CMIP6 · Copernicus DEM · 香港天文台 HKO · EU JRC 损毁曲线</span>
         </div>
-        <h1 data-i18n="hero.title">为香港及大湾区资产提供<br>可审计的气候物理风险量化</h1>
+        <h1 data-i18n="hero.title">可审计、零黑箱的<br><span class="text-gradient">香港气候物理风险量化平台</span></h1>
         <p class="hero-subtitle" data-i18n="hero.subtitle">
-          结合 IPCC AR6 (CMIP6) 降尺度气候模型、30 米遥感地形与香港天文台历史极值校准。无需气候科学背景，30 秒即可将资产坐标转化为多情景物理风险评分、财务 CVaR 估算与合规披露草稿。
+          专为港交所（HKEX）上市公司与 ESG 顾问行打造。输入任意资产坐标或上传组合 CSV，实时调用公开 CMIP6 气候模型与卫星数字高程，30 秒输出符合 ISSB IFRS S2 的物理风险量化与财务 CVaR 披露底稿。
         </p>
 
         <div class="hero-actions">
-          <a href="#workbench" class="btn btn-primary btn-lg" data-i18n="hero.ctaPrimary">立即免费试算资产</a>
-          <button id="openReportHero" class="btn btn-secondary btn-lg" type="button" data-i18n="hero.ctaSecondary">预览 IFRS S2 报告样本</button>
+          <a href="#workbench" class="btn btn-emerald btn-lg" data-i18n="hero.ctaPrimary">进入实时分析工作台 →</a>
+          <button id="jumpPortfolioBtn" class="btn btn-dark-outline btn-lg" type="button" data-i18n="hero.ctaSecondary">批量测试 CSV 资产组合</button>
+        </div>
+
+        <div class="hero-proof">
+          <div class="proof-item">
+            <strong>CMIP6 HighResMIP</strong>
+            <span data-i18n="hero.p1">EC-Earth3P-HR 真实日尺度网格</span>
+          </div>
+          <div class="proof-sep"></div>
+          <div class="proof-item">
+            <strong>Copernicus DEM</strong>
+            <span data-i18n="hero.p2">实时坐标海拔与风暴潮淹没估算</span>
+          </div>
+          <div class="proof-sep"></div>
+          <div class="proof-item">
+            <strong>EU JRC (2017)</strong>
+            <span data-i18n="hero.p3">亚洲区公开建筑水深-损毁曲线</span>
+          </div>
         </div>
       </div>
 
-      <!-- 右侧：精简权威数据快照 -->
-      <div class="hero-snapshot">
-        <div class="snapshot-card">
-          <div class="snapshot-top">
-            <span class="mono-label">ASSET TELEMETRY · HKEX S2</span>
-            <span class="badge-subtle">CMIP6 12-Model Ensemble</span>
+      <!-- 右侧：实时科学计算遥测终端卡片 -->
+      <div class="hero-terminal">
+        <div class="term-window">
+          <div class="term-header">
+            <div class="term-dots"><span></span><span></span><span></span></div>
+            <span class="term-title">CLIMALENS_ENGINE_V2 · LIVE TELEMETRY</span>
+            <span class="term-status" id="heroApiState">READY</span>
           </div>
-          <div class="snapshot-asset">
-            <div>
-              <div class="snapshot-name" data-i18n="snap.name">香港葵涌货柜码头枢纽</div>
-              <div class="mono-sub">22.3401°N, 114.1225°E · SSP2-4.5 · 2050</div>
+          <div class="term-body">
+            <div class="term-row">
+              <span class="t-key">TARGET_ASSET</span>
+              <span class="t-val" id="heroAssetName">中环国际金融区甲级写字楼</span>
             </div>
-            <div class="snapshot-score">
-              <span class="score-num">67</span>
-              <span class="score-unit">/ 100</span>
+            <div class="term-row">
+              <span class="t-key">COPERNICUS_DEM</span>
+              <span class="t-val text-mint" id="heroElevation">Fetching...</span>
+            </div>
+            <div class="term-row">
+              <span class="t-key">CMIP6_VERY_HOT_DAYS</span>
+              <span class="t-val text-amber" id="heroHotDays">Fetching...</span>
+            </div>
+            <div class="term-row">
+              <span class="t-key">CMIP6_RX1DAY_P99</span>
+              <span class="t-val text-sky" id="heroRain">Fetching...</span>
+            </div>
+            <div class="term-row">
+              <span class="t-key">JRC_ASIA_DAMAGE_FN</span>
+              <span class="t-val" id="heroJrc">Huizinga et al. (2017)</span>
+            </div>
+            <div class="term-divider"></div>
+            <div class="term-summary">
+              <div>
+                <span class="t-key">COMPOSITE RISK</span>
+                <strong class="term-score" id="heroScore">--</strong>
+              </div>
+              <div style="text-align:right;">
+                <span class="t-key">ESTIMATED CVaR / YR</span>
+                <strong class="term-cvar" id="heroCvar">--</strong>
+              </div>
             </div>
           </div>
-          <div class="snapshot-grid">
-            <div class="snap-cell">
-              <span class="snap-k" data-i18n="snap.k1">预期年化损失 (CVaR)</span>
-              <strong class="snap-v">HK$ 15.4M</strong>
-            </div>
-            <div class="snap-cell">
-              <span class="snap-k" data-i18n="snap.k2">主导物理风险</span>
-              <strong class="snap-v" data-i18n="snap.v2">风暴潮 / 台风</strong>
-            </div>
-            <div class="snap-cell">
-              <span class="snap-k" data-i18n="snap.k3">空间分辨率</span>
-              <strong class="snap-v">30m × 30m</strong>
-            </div>
-            <div class="snap-cell">
-              <span class="snap-k" data-i18n="snap.k4">合规映射</span>
-              <strong class="snap-v text-emerald" data-i18n="snap.v4">IFRS S2 就绪</strong>
-            </div>
+          <div class="term-footer">
+            <span>ISSB IFRS S2 · HKEX Appendix C2</span>
+            <span id="heroLatency">API -- ms</span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 权威标准对齐条 -->
-    <div class="standards-strip">
-      <div class="container standards-inner">
-        <span class="standards-label" data-i18n="std.label">方法论与标准框架对齐</span>
-        <div class="standards-list">
+    <!-- 权威标准与数据源背书条 -->
+    <div class="trust-bar">
+      <div class="container trust-inner">
+        <span class="trust-label" data-i18n="std.label">数据与合规标准对齐</span>
+        <div class="trust-logos">
           <span>ISSB IFRS S2</span>
-          <span>HKEX ESG Appendix C2</span>
+          <span>HKEX Appendix C2</span>
           <span>IPCC AR6 / CMIP6</span>
-          <span>TCFD Framework</span>
-          <span>ISO 14091</span>
-          <span>HKO Historical Calibration</span>
+          <span>Copernicus DEM</span>
+          <span>EU JRC (2017)</span>
+          <span>HKO Open Data</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 核心产品工作台 -->
+  <!-- 核心产品工作台（Crisp Light Analytical Workbench） -->
   <section id="workbench" class="section workbench-section">
     <div class="container">
-      <div class="section-head-row">
+      <div class="wb-header">
         <div>
-          <span class="mono-eyebrow">INTERACTIVE RISK WORKBENCH</span>
-          <h2 data-i18n="wb.title">气候物理风险交互工作台</h2>
-          <p class="section-desc" data-i18n="wb.desc">按下方 3 步即可完成一次完整的资产级气候情景分析，支持香港及大湾区任意坐标点选。</p>
+          <span class="mono-eyebrow">LIVE CLIMATE RISK WORKBENCH · V2.0</span>
+          <h2 data-i18n="wb.title">实时气候物理风险评估工作台</h2>
+          <p class="section-desc" data-i18n="wb.desc">支持单资产实时空间探测与多资产 CSV 批量组合评估，所有物理指标均由公开科学 API 实时拉取计算。</p>
         </div>
-        <button id="openReportTop" class="btn btn-primary" type="button" data-i18n="wb.exportBtn">
-          导出 IFRS S2 报告草稿
-        </button>
-      </div>
-
-      <!-- 新用户 3 步交互引导条 -->
-      <div class="onboarding-bar" aria-label="Quick start steps">
-        <div class="step-pill active done" id="step1">
-          <span class="step-num">1</span>
-          <div class="step-text">
-            <strong data-i18n="step.s1Title">选定资产位置</strong>
-            <span data-i18n="step.s1Sub">选择预设或直接点击地图</span>
-          </div>
-        </div>
-        <div class="step-connector"></div>
-        <div class="step-pill" id="step2">
-          <span class="step-num">2</span>
-          <div class="step-text">
-            <strong data-i18n="step.s2Title">切换 IPCC 情景与年份</strong>
-            <span data-i18n="step.s2Sub">对比低碳与高排放路径</span>
-          </div>
-        </div>
-        <div class="step-connector"></div>
-        <div class="step-pill" id="step3">
-          <span class="step-num">3</span>
-          <div class="step-text">
-            <strong data-i18n="step.s3Title">生成合规披露报告</strong>
-            <span data-i18n="step.s3Sub">一键导出 PDF 审计初稿</span>
-          </div>
+        <div class="wb-mode-switch" role="tablist">
+          <button class="mode-btn active" data-mode="single" data-i18n="wb.modeSingle" type="button" role="tab">单资产实时探测</button>
+          <button class="mode-btn" data-mode="batch" data-i18n="wb.modeBatch" type="button" role="tab">CSV 组合批量评估</button>
         </div>
       </div>
 
-      <!-- 简洁聚焦的控制条 -->
-      <div class="toolbar panel">
-        <div class="toolbar-primary">
-          <div class="tool-block">
-            <span class="tool-label" data-i18n="wb.presetLabel">示范资产</span>
-            <div class="segmented" id="presetGroup">
-              <button class="seg-btn active" data-preset="central" data-i18n="preset.central" type="button">中环写字楼</button>
-              <button class="seg-btn" data-preset="kwaiTsing" data-i18n="preset.kwaiTsing" type="button">葵涌货柜码头</button>
-              <button class="seg-btn" data-preset="hkstp" data-i18n="preset.hkstp" type="button">香港科学园</button>
-              <button class="seg-btn" data-preset="qianhai" data-i18n="preset.qianhai" type="button">深圳前海中心</button>
+      <!-- 模式 A：单资产实时工作台 -->
+      <div id="singleModePanel">
+        <!-- 新用户 3 步引导条 -->
+        <div class="onboarding-bar">
+          <div class="step-pill active done" id="step1">
+            <span class="step-num">1</span>
+            <div class="step-text">
+              <strong data-i18n="step.s1Title">选定资产坐标</strong>
+              <span data-i18n="step.s1Sub">选预设或点击地图任意位置</span>
             </div>
           </div>
-
-          <div class="tool-block">
-            <span class="tool-label">
-              <span data-i18n="wb.scenarioLabel">IPCC 情景</span>
-              <span class="tooltip-wrap" tabindex="0">
-                <span class="help-dot">?</span>
-                <span class="tooltip-box" data-i18n="tip.ssp">IPCC AR6 共享社会经济路径：SSP1-2.6 为低碳转型(&lt;2°C)，SSP2-4.5 为基准情景(~2.7°C)，SSP5-8.5 为高排放极端情景(&gt;4°C)。</span>
-              </span>
-            </span>
-            <div class="segmented" id="scenarioGroup">
-              <button class="seg-btn" data-scenario="ssp126" type="button">SSP1-2.6</button>
-              <button class="seg-btn active" data-scenario="ssp245" type="button">SSP2-4.5</button>
-              <button class="seg-btn" data-scenario="ssp585" type="button">SSP5-8.5</button>
+          <div class="step-connector"></div>
+          <div class="step-pill" id="step2">
+            <span class="step-num">2</span>
+            <div class="step-text">
+              <strong data-i18n="step.s2Title">切换情景与建筑类型</strong>
+              <span data-i18n="step.s2Sub">实时重算 CMIP6 与 JRC 损毁</span>
             </div>
           </div>
-
-          <div class="tool-block">
-            <span class="tool-label" data-i18n="wb.yearLabel">时间跨度</span>
-            <div class="segmented" id="yearGroup">
-              <button class="seg-btn" data-year="2030" type="button">2030</button>
-              <button class="seg-btn active" data-year="2050" type="button">2050</button>
-              <button class="seg-btn" data-year="2080" type="button">2080</button>
+          <div class="step-connector"></div>
+          <div class="step-pill" id="step3">
+            <span class="step-num">3</span>
+            <div class="step-text">
+              <strong data-i18n="step.s3Title">导出可审计披露草稿</strong>
+              <span data-i18n="step.s3Sub">附带 API 溯源与 PDF 打印</span>
             </div>
-          </div>
-
-          <div class="tool-block tool-right">
-            <button id="toggleAdvancedBtn" class="btn btn-ghost btn-sm" type="button" aria-expanded="false">
-              自定义坐标与估值 ▾
-            </button>
           </div>
         </div>
 
-        <!-- 渐进式披露：高级自定义参数区 -->
-        <div id="advancedDrawer" class="advanced-drawer" hidden>
-          <div class="adv-grid">
-            <div class="field">
-              <label for="assetName" data-i18n="adv.name">资产名称</label>
-              <input type="text" id="assetName" value="中环国际金融区甲级写字楼" />
-            </div>
-            <div class="field">
-              <label for="assetLat" data-i18n="adv.lat">纬度 (Lat)</label>
-              <input type="number" id="assetLat" step="0.0001" value="22.2855" />
-            </div>
-            <div class="field">
-              <label for="assetLng" data-i18n="adv.lng">经度 (Lng)</label>
-              <input type="number" id="assetLng" step="0.0001" value="114.1581" />
-            </div>
-            <div class="field">
-              <label for="assetValue" data-i18n="adv.val">资产估值 (百万 HK$)</label>
-              <input type="number" id="assetValue" min="1" step="10" value="500" />
-            </div>
-            <div class="field field-action">
-              <button id="applyCustomBtn" class="btn btn-primary btn-sm" type="button" data-i18n="adv.apply">应用参数</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 工作台主体 -->
-      <div class="workbench-grid">
-        <!-- 左侧地图 -->
-        <div class="panel map-panel">
-          <div class="panel-head">
-            <div>
-              <h3 id="mapAssetTitle">中环国际金融区甲级写字楼</h3>
-              <p class="panel-sub" data-i18n="wb.mapHint">点击地图任意香港或大湾区坐标，即可即时重算物理风险</p>
-            </div>
-            <span class="mono-pill" id="coordDisplay">22.2855°N, 114.1581°E</span>
-          </div>
-          <div id="map" class="map-canvas"></div>
-          <div class="map-footer">
-            <div class="legend-items">
-              <span><i class="dot-ind low"></i><span data-i18n="legend.low">低风险 (&lt;45)</span></span>
-              <span><i class="dot-ind med"></i><span data-i18n="legend.med">中度风险 (45–69)</span></span>
-              <span><i class="dot-ind high"></i><span data-i18n="legend.high">高风险 (≥70)</span></span>
-            </div>
-            <span class="mono-sub">Data: OSM · Sentinel-2 · HKO</span>
-          </div>
-        </div>
-
-        <!-- 右侧分析结果 -->
-        <div class="analysis-stack">
-          <div class="kpi-row">
-            <div class="panel kpi-panel">
-              <div class="kpi-top">
-                <span class="kpi-label" data-i18n="wb.kpiScore">综合气候物理风险指数</span>
-                <span id="riskBadge" class="status-pill high">高风险</span>
+        <!-- 简洁工具栏（渐进式披露） -->
+        <div class="panel toolbar">
+          <div class="toolbar-primary">
+            <div class="tool-block">
+              <span class="tool-label" data-i18n="wb.presetLabel">香港 / 大湾区示范资产</span>
+              <div class="segmented" id="presetGroup">
+                <button class="seg-btn active" data-preset="central" data-i18n="preset.central" type="button">中环写字楼</button>
+                <button class="seg-btn" data-preset="kwaiTsing" data-i18n="preset.kwaiTsing" type="button">葵涌货柜码头</button>
+                <button class="seg-btn" data-preset="hkstp" data-i18n="preset.hkstp" type="button">香港科学园</button>
+                <button class="seg-btn" data-preset="qianhai" data-i18n="preset.qianhai" type="button">深圳前海中心</button>
               </div>
-              <div class="kpi-main">
-                <span id="overallScore" class="kpi-number">71</span>
-                <span class="kpi-denom">/ 100</span>
-              </div>
-              <div id="scenarioMeta" class="kpi-meta">SSP2-4.5 · 2050 年（基准路径）</div>
             </div>
 
-            <div class="panel kpi-panel">
-              <div class="kpi-top">
-                <span class="kpi-label">
-                  <span data-i18n="wb.kpiCvar">预期年化损失 (CVaR)</span>
-                  <span class="tooltip-wrap" tabindex="0">
-                    <span class="help-dot">?</span>
-                    <span class="tooltip-box" data-i18n="tip.cvar">Climate Value at Risk (预期年化气候损失)：综合资产损毁曲线、极端天气停工中断与财产险保费上浮估算的年均财务冲击。</span>
-                  </span>
+            <div class="tool-block">
+              <span class="tool-label">
+                <span data-i18n="wb.scenarioLabel">IPCC 情景</span>
+                <span class="tooltip-wrap" tabindex="0">
+                  <span class="help-dot">?</span>
+                  <span class="tooltip-box" data-i18n="tip.ssp">IPCC AR6 路径：SSP1-2.6 (低碳 &lt;2°C)、SSP2-4.5 (基准 ~2.7°C)、SSP5-8.5 (高排放 &gt;4°C)。</span>
                 </span>
-                <span id="lossPct" class="mono-pill">2.05% 估值</span>
+              </span>
+              <div class="segmented" id="scenarioGroup">
+                <button class="seg-btn" data-scenario="ssp126" type="button">SSP1-2.6</button>
+                <button class="seg-btn active" data-scenario="ssp245" type="button">SSP2-4.5</button>
+                <button class="seg-btn" data-scenario="ssp585" type="button">SSP5-8.5</button>
               </div>
-              <div class="kpi-main">
-                <span id="ealValue" class="kpi-number">HK$ 10.23M</span>
+            </div>
+
+            <div class="tool-block">
+              <span class="tool-label" data-i18n="wb.yearLabel">预测年份</span>
+              <div class="segmented" id="yearGroup">
+                <button class="seg-btn" data-year="2030" type="button">2030</button>
+                <button class="seg-btn active" data-year="2050" type="button">2050</button>
+                <button class="seg-btn" data-year="2080" type="button">2080</button>
               </div>
-              <div id="valuationMeta" class="kpi-meta">基于账面估值 HK$ 500M 测算</div>
+            </div>
+
+            <div class="tool-block">
+              <span class="tool-label" data-i18n="wb.classLabel">建筑类型 (JRC)</span>
+              <div class="segmented" id="classGroup">
+                <button class="seg-btn active" data-class="commercial" data-i18n="cls.comm" type="button">商业</button>
+                <button class="seg-btn" data-class="industrial" data-i18n="cls.ind" type="button">工业/物流</button>
+                <button class="seg-btn" data-class="residential" data-i18n="cls.res" type="button">住宅</button>
+              </div>
+            </div>
+
+            <div class="tool-block tool-right">
+              <button id="toggleAdvancedBtn" class="btn btn-light-ghost btn-sm" type="button" aria-expanded="false">
+                自定义坐标与估值 ▾
+              </button>
             </div>
           </div>
 
-          <div class="panel chart-panel">
-            <div class="panel-head compact">
-              <div class="view-tabs" role="tablist">
-                <button class="tab-btn active" data-tab="hazards" data-i18n="tab.hazards" type="button" role="tab">五维灾害暴露度</button>
-                <button class="tab-btn" data-tab="matrix" data-i18n="tab.matrix" type="button" role="tab">多情景对比矩阵</button>
+          <!-- 折叠高级参数 -->
+          <div id="advancedDrawer" class="advanced-drawer" hidden>
+            <div class="adv-grid">
+              <div class="field">
+                <label for="assetName" data-i18n="adv.name">资产名称</label>
+                <input type="text" id="assetName" value="中环国际金融区甲级写字楼" />
               </div>
-              <span class="mono-sub">IFRS S2 Metrics</span>
-            </div>
-
-            <div id="tabHazards" class="tab-pane active">
-              <div class="chart-box">
-                <canvas id="riskChart"></canvas>
+              <div class="field">
+                <label for="assetLat" data-i18n="adv.lat">纬度 (Lat)</label>
+                <input type="number" id="assetLat" step="0.0001" value="22.2855" />
+              </div>
+              <div class="field">
+                <label for="assetLng" data-i18n="adv.lng">经度 (Lng)</label>
+                <input type="number" id="assetLng" step="0.0001" value="114.1581" />
+              </div>
+              <div class="field">
+                <label for="assetValue" data-i18n="adv.val">资产估值 (百万 HK$)</label>
+                <input type="number" id="assetValue" min="1" step="10" value="500" />
+              </div>
+              <div class="field field-action">
+                <button id="applyCustomBtn" class="btn btn-emerald btn-sm" type="button" data-i18n="adv.apply">拉取真实数据</button>
               </div>
             </div>
+          </div>
+        </div>
 
-            <div id="tabMatrix" class="tab-pane" hidden>
-              <table class="data-table" id="scenarioMatrixTable">
-                <thead>
-                  <tr>
-                    <th data-i18n="mat.sc">IPCC 情景</th>
-                    <th data-i18n="mat.y30">2030 评分</th>
-                    <th data-i18n="mat.y50">2050 评分</th>
-                    <th data-i18n="mat.y80">2080 评分</th>
-                    <th data-i18n="mat.cvar">2050 CVaR</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
+        <!-- 实时物理读数条（4 个来自公开 API 的真实物理指标） -->
+        <div class="telemetry-strip">
+          <div class="tele-card">
+            <span class="tele-label" data-i18n="tele.elev">真实地表海拔 (Copernicus DEM)</span>
+            <strong class="tele-val" id="teleElevation">-- m</strong>
+            <span class="tele-src" id="teleFloodDepth">百年风暴潮水深估算: -- m</span>
+          </div>
+          <div class="tele-card">
+            <span class="tele-label" data-i18n="tele.hot">CMIP6 酷热日数 ≥33°C (HKO 标准)</span>
+            <strong class="tele-val" id="teleHotDays">-- 天/年</strong>
+            <span class="tele-src" id="teleHotDelta">较基准期变化: --</span>
+          </div>
+          <div class="tele-card">
+            <span class="tele-label" data-i18n="tele.rain">CMIP6 极端日降水量 (P99)</span>
+            <strong class="tele-val" id="teleRainP99">-- mm/d</strong>
+            <span class="tele-src" id="teleRainDelta">较基准期变化: --</span>
+          </div>
+          <div class="tele-card">
+            <span class="tele-label" data-i18n="tele.jrc">EU JRC 洪水损毁率 (亚洲曲线)</span>
+            <strong class="tele-val" id="teleJrcRatio">-- %</strong>
+            <span class="tele-src" id="teleApiBadge">API 状态: 连接中...</span>
+          </div>
+        </div>
+
+        <!-- 主体网格：左侧地图 + 右侧分析面板 -->
+        <div class="workbench-grid">
+          <div class="panel map-panel">
+            <div class="panel-head">
+              <div>
+                <h3 id="mapAssetTitle">中环国际金融区甲级写字楼</h3>
+                <p class="panel-sub" data-i18n="wb.mapHint">点击地图任意香港或大湾区位置，实时向 Copernicus DEM 与 CMIP6 发起请求</p>
+              </div>
+              <span class="mono-pill" id="coordDisplay">22.2855°N, 114.1581°E</span>
+            </div>
+            <div id="map" class="map-canvas"></div>
+            <div class="map-footer">
+              <div class="legend-items">
+                <span><i class="dot-ind low"></i><span data-i18n="legend.low">低风险 (&lt;45)</span></span>
+                <span><i class="dot-ind med"></i><span data-i18n="legend.med">中度风险 (45–69)</span></span>
+                <span><i class="dot-ind high"></i><span data-i18n="legend.high">高风险 (≥70)</span></span>
+              </div>
+              <span class="mono-sub" id="gridCellInfo">CMIP6 Grid: --</span>
             </div>
           </div>
 
-          <div class="panel advice-panel">
-            <div class="panel-head compact">
-              <h3 data-i18n="wb.adviceTitle">气候适应与缓释行动建议</h3>
-              <button id="openReportCard" class="btn-link" type="button" data-i18n="wb.viewReport">查看完整合规报告 →</button>
+          <div class="analysis-stack">
+            <div class="kpi-row">
+              <div class="panel kpi-panel">
+                <div class="kpi-top">
+                  <span class="kpi-label" data-i18n="wb.kpiScore">综合气候物理风险指数</span>
+                  <span id="riskBadge" class="status-pill med">--</span>
+                </div>
+                <div class="kpi-main">
+                  <span id="overallScore" class="kpi-number">--</span>
+                  <span class="kpi-denom">/ 100</span>
+                </div>
+                <div id="scenarioMeta" class="kpi-meta">SSP2-4.5 · 2050 年</div>
+              </div>
+
+              <div class="panel kpi-panel">
+                <div class="kpi-top">
+                  <span class="kpi-label">
+                    <span data-i18n="wb.kpiCvar">预期年化损失 (CVaR)</span>
+                    <span class="tooltip-wrap" tabindex="0">
+                      <span class="help-dot">?</span>
+                      <span class="tooltip-box" data-i18n="tip.cvar">基于 EU JRC 亚洲区建筑损毁函数与极端天气年化概率估算的预期年均财务损失。</span>
+                    </span>
+                  </span>
+                  <span id="lossPct" class="mono-pill">-- %</span>
+                </div>
+                <div class="kpi-main">
+                  <span id="ealValue" class="kpi-number">--</span>
+                </div>
+                <div id="valuationMeta" class="kpi-meta">基于账面估值 HK$ 500M 测算</div>
+              </div>
             </div>
-            <ul id="adviceList" class="advice-list"></ul>
-            <div class="provenance-bar" data-i18n="wb.provenance">
-              <strong>数据溯源：</strong>CMIP6 多模式集合降尺度 · HKO 极端天气校准 · JRC 物理脆弱性函数
+
+            <div class="panel chart-panel">
+              <div class="panel-head compact">
+                <div class="view-tabs" role="tablist">
+                  <button class="tab-btn active" data-tab="hazards" data-i18n="tab.hazards" type="button" role="tab">五维灾害暴露度</button>
+                  <button class="tab-btn" data-tab="matrix" data-i18n="tab.matrix" type="button" role="tab">多情景对比矩阵</button>
+                  <button class="tab-btn" data-tab="audit" data-i18n="tab.audit" type="button" role="tab">实时 API 溯源</button>
+                </div>
+                <button id="openReportTop" class="btn btn-emerald btn-xs" type="button" data-i18n="wb.exportBtn">导出 IFRS S2 报告</button>
+              </div>
+
+              <div id="tabHazards" class="tab-pane active">
+                <div class="chart-box">
+                  <canvas id="riskChart"></canvas>
+                </div>
+              </div>
+
+              <div id="tabMatrix" class="tab-pane" hidden>
+                <table class="data-table" id="scenarioMatrixTable">
+                  <thead>
+                    <tr>
+                      <th data-i18n="mat.sc">IPCC 情景</th>
+                      <th data-i18n="mat.y30">2030 评分</th>
+                      <th data-i18n="mat.y50">2050 评分</th>
+                      <th data-i18n="mat.y80">2080 评分</th>
+                      <th data-i18n="mat.cvar">2050 CVaR</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+
+              <div id="tabAudit" class="tab-pane" hidden>
+                <div id="auditLogBox" class="audit-log-box"></div>
+              </div>
             </div>
+
+            <div class="panel advice-panel">
+              <div class="panel-head compact">
+                <h3 data-i18n="wb.adviceTitle">气候适应与缓释行动建议</h3>
+                <button id="openReportCard" class="btn-link" type="button" data-i18n="wb.viewReport">查看完整合规报告 →</button>
+              </div>
+              <ul id="adviceList" class="advice-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 模式 B：批量 CSV 资产组合评估（投产级功能） -->
+      <div id="batchModePanel" hidden>
+        <div class="panel batch-panel">
+          <div class="batch-top">
+            <div>
+              <h3 data-i18n="batch.title">资产组合批量气候风险评估（CSV 导入 / 导出）</h3>
+              <p class="panel-sub" data-i18n="batch.desc">上传包含 <code>name,lat,lng,value_hkd_m,asset_class</code> 列的 CSV 文件，逐一实时调用 Copernicus DEM 与 CMIP6 引擎生成组合风控表。</p>
+            </div>
+            <div class="batch-actions">
+              <button id="loadSampleBatchBtn" class="btn btn-emerald btn-sm" type="button" data-i18n="batch.loadSample">一键实测 5 项香港资产组合</button>
+              <label class="btn btn-secondary btn-sm file-btn">
+                <span data-i18n="batch.upload">上传本地 CSV</span>
+                <input type="file" id="csvFileInput" accept=".csv" hidden />
+              </label>
+              <button id="exportBatchCsvBtn" class="btn btn-light-ghost btn-sm" type="button" disabled data-i18n="batch.export">导出结果 CSV</button>
+            </div>
+          </div>
+
+          <div class="batch-kpis" id="batchKpis" hidden>
+            <div class="bkpi">
+              <span data-i18n="batch.kCount">组合资产总数</span>
+              <strong id="bCount">0</strong>
+            </div>
+            <div class="bkpi">
+              <span data-i18n="batch.kVal">组合总账面估值</span>
+              <strong id="bTotalVal">HK$ 0M</strong>
+            </div>
+            <div class="bkpi">
+              <span data-i18n="batch.kCvar">组合总预期年化损失 (CVaR)</span>
+              <strong id="bTotalCvar" class="text-danger">HK$ 0M</strong>
+            </div>
+            <div class="bkpi">
+              <span data-i18n="batch.kAvg">平均物理风险指数</span>
+              <strong id="bAvgScore">0 / 100</strong>
+            </div>
+          </div>
+
+          <div id="batchStatus" class="batch-status" data-i18n="batch.idle">点击「一键实测 5 项香港资产组合」或上传你的资产 CSV 开始批量计算。</div>
+
+          <div class="table-scroll">
+            <table class="data-table" id="batchTable" hidden>
+              <thead>
+                <tr>
+                  <th data-i18n="batch.colName">资产名称</th>
+                  <th data-i18n="batch.colCoord">经纬度</th>
+                  <th data-i18n="batch.colElev">真实海拔 (m)</th>
+                  <th data-i18n="batch.colHot">2050 酷热日数</th>
+                  <th data-i18n="batch.colScore">综合风险</th>
+                  <th data-i18n="batch.colCvar">预期年化损失 (CVaR)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 科学方法论 -->
-  <section id="methodology" class="section section-alt">
+  <!-- 科学方法论与真实数据源 -->
+  <section id="science" class="section section-alt">
     <div class="container">
       <div class="section-center">
-        <span class="mono-eyebrow">SCIENTIFIC RIGOR &amp; AUDITABILITY</span>
-        <h2 data-i18n="method.title">透明、可审计的地球科学引擎</h2>
-        <p class="section-desc" data-i18n="method.desc">告别“黑箱打分”。每一项风险指数均可向下追溯至原始气候网格与物理模型假设，直接满足外部审计师与港交所核查需求。</p>
+        <span class="mono-eyebrow">VERIFIED OPEN SCIENCE · ZERO BLACK BOX</span>
+        <h2 data-i18n="method.title">全部数据均可追溯至公开科学 API 与权威文献</h2>
+        <p class="section-desc" data-i18n="method.desc">每一项风险指数均由实时公开气候网格、数字高程与同行评审损毁函数计算得出，满足外部 ESG 审计师的透明核查要求。</p>
       </div>
 
       <div class="method-grid">
         <div class="panel method-card">
-          <div class="method-step">01 / SPATIAL LAYER</div>
-          <h3 data-i18n="method.c1Title">高分辨率遥感与地形耦合</h3>
-          <p data-i18n="method.c1Desc">融合 Sentinel-2 卫星影像、30 米数字高程模型（DEM）与香港地政总署空间数据，精准识别填海低洼区、地表径流汇水点与城市热岛效应。</p>
-          <div class="method-tags"><span>Sentinel-2</span><span>30m DEM</span><span>GIS</span></div>
+          <div class="method-step">01 / LIVE CMIP6 CLIMATE API</div>
+          <h3 data-i18n="method.c1Title">EC-Earth3P-HR 日尺度气候预测</h3>
+          <p data-i18n="method.c1Desc">通过 Open-Meteo Climate API 实时拉取 CMIP6 HighResMIP 模型（1995–2014 基准期 vs 2036–2050 预测期），直接统计 ≥33°C 酷热日数、P99 极端日降水与极端风速。</p>
+          <div class="method-tags"><span>CMIP6</span><span>HighResMIP</span><span>Live JSON API</span></div>
         </div>
 
         <div class="panel method-card">
-          <div class="method-step">02 / CLIMATE ENGINE</div>
-          <h3 data-i18n="method.c2Title">CMIP6 降尺度与香港本地校准</h3>
-          <p data-i18n="method.c2Desc">基于 IPCC AR6 多模式集合（Multi-Model Ensemble）统计降尺度，结合香港天文台（HKO）40 年台风路径与黑雨极值记录进行偏差校正。</p>
-          <div class="method-tags"><span>IPCC AR6</span><span>ERA5</span><span>HKO Calibration</span></div>
+          <div class="method-step">02 / LIVE TERRAIN &amp; HKO</div>
+          <h3 data-i18n="method.c2Title">Copernicus DEM 海拔与 HKO 校准</h3>
+          <p data-i18n="method.c2Desc">实时查询资产坐标的 Copernicus 数字高程（米），叠加 IPCC AR6 维港相对海平面推算与香港天文台百年风暴潮基准，计算物理淹没水深并同步 HKO 实时天气。</p>
+          <div class="method-tags"><span>Copernicus DEM</span><span>HKO Open Data</span><span>IPCC AR6 SLR</span></div>
         </div>
 
         <div class="panel method-card">
-          <div class="method-step">03 / FINANCIAL &amp; ESG</div>
-          <h3 data-i18n="method.c3Title">财务脆弱性映射与 S2 自动成稿</h3>
-          <p data-i18n="method.c3Desc">参考欧盟 JRC 灾害损失函数，将物理灾害强度转化为预期年化损失（CVaR），并一键生成符合 ISSB IFRS S2 四大支柱的披露底稿。</p>
-          <div class="method-tags"><span>CVaR</span><span>IFRS S2</span><span>HKEX C2</span></div>
+          <div class="method-step">03 / FINANCIAL VULNERABILITY</div>
+          <h3 data-i18n="method.c3Title">EU JRC 亚洲区官方建筑损毁曲线</h3>
+          <p data-i18n="method.c3Desc">严格采用欧盟联合研究中心（Huizinga et al., 2017, doi:10.2760/16510）亚洲区商业/工业/住宅水深-损毁分段函数，将物理水深映射为可审计的预期年化财务损失（CVaR）。</p>
+          <div class="method-tags"><span>EU JRC 2017</span><span>CVaR</span><span>ISSB IFRS S2</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 方案对比与定价 -->
+  <!-- 机构方案与定价 -->
   <section id="pricing" class="section">
     <div class="container">
       <div class="section-center">
-        <span class="mono-eyebrow">TRANSPARENT PRICING</span>
-        <h2 data-i18n="pricing.title">将合规成本降低 90% 的轻量级订阅</h2>
-        <p class="section-desc" data-i18n="pricing.desc">对比动辄数十万港币、耗时 6 周的传统人工咨询，ClimaLens HK 为中小上市公司与 ESG 顾问提供即开即用的专业量化能力。</p>
+        <span class="mono-eyebrow">BUILT FOR HKEX ISSUERS &amp; ESG ADVISORIES</span>
+        <h2 data-i18n="pricing.title">以 1/10 成本完成可审计的气候披露</h2>
+        <p class="section-desc" data-i18n="pricing.desc">相比传统人工咨询 4–8 周的交付周期与高额顾问费，ClimaLens HK 为中小上市公司与 ESG 顾问行提供即开即用的专业量化方案。</p>
       </div>
 
       <div class="pricing-grid">
@@ -378,23 +507,23 @@
             <li class="no" data-i18n="p1.f1">交付周期长达 4–8 周</li>
             <li class="no" data-i18n="p1.f2">多为定性文字，缺少坐标级物理量化</li>
             <li class="no" data-i18n="p1.f3">每年年审需重复支付高额顾问费</li>
-            <li class="no" data-i18n="p1.f4">无法实时模拟多情景资产组合变化</li>
+            <li class="no" data-i18n="p1.f4">难以支持多情景动态组合试算</li>
           </ul>
         </div>
 
         <div class="panel price-card recommended">
-          <div class="rec-tag" data-i18n="p2.badge">推荐 · 上市公司与资管首选</div>
+          <div class="rec-tag" data-i18n="p2.badge">推荐 · 港股中小上市公司首选</div>
           <div class="price-head">
             <span class="price-name">ClimaLens HK Pro</span>
             <div class="price-val">HK$ 19,800<span data-i18n="p2.unit"> / 年起</span></div>
           </div>
           <ul class="price-features">
-            <li class="yes" data-i18n="p2.f1">30 秒生成资产级多情景量化评估</li>
-            <li class="yes" data-i18n="p2.f2">支持 50 个香港及大湾区资产批量导入</li>
+            <li class="yes" data-i18n="p2.f1">实时拉取 CMIP6 与 DEM 的资产级量化</li>
+            <li class="yes" data-i18n="p2.f2">支持 50 项大湾区资产 CSV 批量评估</li>
             <li class="yes" data-i18n="p2.f3">一键导出中英双语 HKEX / IFRS S2 报告</li>
-            <li class="yes" data-i18n="p2.f4">附带数据源与方法论审计追踪文档</li>
+            <li class="yes" data-i18n="p2.f4">附带完整 API 数据源与 JRC 文献溯源</li>
           </ul>
-          <a href="#workbench" class="btn btn-primary btn-full" data-i18n="p2.cta">立即在线体验</a>
+          <a href="#workbench" class="btn btn-emerald btn-full" data-i18n="p2.cta">立即在线试用</a>
         </div>
 
         <div class="panel price-card">
@@ -403,39 +532,39 @@
             <div class="price-val">HK$ 68,000<span data-i18n="p3.unit"> / 年起</span></div>
           </div>
           <ul class="price-features">
-            <li class="yes" data-i18n="p3.f1">支持顾问行白标（White-label）报告输出</li>
-            <li class="yes" data-i18n="p3.f2">RESTful API 接入信贷风控与投研系统</li>
-            <li class="yes" data-i18n="p3.f3">扩展至东南亚及全球供应链物理风险</li>
-            <li class="yes" data-i18n="p3.f4">地球与环境科学硕博团队专属模型支持</li>
+            <li class="yes" data-i18n="p3.f1">支持顾问行白标（White-label）客户报告</li>
+            <li class="yes" data-i18n="p3.f2">Python FastAPI 私有部署与 5m HK CSDI 接入</li>
+            <li class="yes" data-i18n="p3.f3">集成 HK GEO 斜坡目录与保险理赔定制曲线</li>
+            <li class="yes" data-i18n="p3.f4">地球与环境科学硕博团队专属审计支持</li>
           </ul>
-          <button id="openContactPricing" class="btn btn-secondary btn-full" type="button" data-i18n="p3.cta">联系团队预约演示</button>
+          <button id="openContactPricing" class="btn btn-secondary btn-full" type="button" data-i18n="p3.cta">预约机构实测演示</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 极简页脚 -->
+  <!-- 极简深色页脚 -->
   <footer class="footer">
     <div class="container footer-inner">
       <div>
         <div class="brand-text footer-logo">ClimaLens<span>HK</span></div>
         <p class="footer-note" data-i18n="footer.note">
-          MVP 交互样板演示版（适用于高校创业孵化 / HKSTP Ideation / 客户验证）。当前前端采用基于坐标与情景的确定性演示模型，生产环境对接 Python CMIP6 / Google Earth Engine 实时计算引擎。
+          ClimaLens HK v2.0 实时接入 Open-Meteo CMIP6 HighResMIP (EC-Earth3P-HR)、Copernicus DEM、香港天文台（HKO）开放数据 API 及欧盟 JRC 亚洲区洪水损毁曲线（Huizinga et al., 2017）。支持无缝对接自有 Python FastAPI 后端以加载 5m 香港地政总署 DTM 与 GEO 斜坡目录。
         </p>
       </div>
       <div class="footer-meta">
         <span>Hong Kong · Shatin / HKSTP</span>
-        <span>© 2026 ClimaLens HK</span>
+        <span>v2.0.0 · © 2026 ClimaLens HK</span>
       </div>
     </div>
   </footer>
 
-  <!-- IFRS S2 专业合规报告预览弹窗 -->
+  <!-- IFRS S2 合规披露报告弹窗 -->
   <div id="reportModal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="reportModalTitle">
     <div class="modal-box">
       <div class="modal-header">
         <div>
-          <span class="mono-pill">ISSB IFRS S2 · HKEX APPENDIX C2 DRAFT</span>
+          <span class="mono-pill">ISSB IFRS S2 · HKEX APPENDIX C2 · LIVE DATA DRAFT</span>
           <h3 id="reportModalTitle" data-i18n="modal.reportTitle">资产级气候物理风险评估与披露底稿</h3>
         </div>
         <button id="closeReportBtn" class="icon-close" type="button" aria-label="Close">&times;</button>
@@ -443,7 +572,7 @@
       <div id="reportContent" class="modal-body"></div>
       <div class="modal-footer">
         <button id="closeReportBtn2" class="btn btn-secondary btn-sm" type="button" data-i18n="modal.close">关闭</button>
-        <button id="printReportBtn" class="btn btn-primary btn-sm" type="button" data-i18n="modal.print">打印 / 另存为 PDF</button>
+        <button id="printReportBtn" class="btn btn-emerald btn-sm" type="button" data-i18n="modal.print">打印 / 另存为 PDF</button>
       </div>
     </div>
   </div>
@@ -452,11 +581,11 @@
   <div id="contactModal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="contactModalTitle">
     <div class="modal-box modal-sm">
       <div class="modal-header">
-        <h3 id="contactModalTitle" data-i18n="modal.contactTitle">预约机构实测与演示</h3>
+        <h3 id="contactModalTitle" data-i18n="modal.contactTitle">预约机构实测与合作演示</h3>
         <button id="closeContactBtn" class="icon-close" type="button" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
-        <p class="panel-sub" style="margin-bottom: 16px;" data-i18n="modal.contactSub">提交您的联系方式，我们将在 24 小时内为您安排大湾区真实资产组合试算演示。</p>
+        <p class="panel-sub" style="margin-bottom: 16px;" data-i18n="modal.contactSub">留下您的机构信息，我们将为您提供 5 项真实资产的免费试算与 IFRS S2 披露底稿演示。</p>
         <form id="contactForm" class="contact-form">
           <div class="field">
             <label for="cName" data-i18n="modal.cName">姓名与职位</label>
@@ -464,16 +593,16 @@
           </div>
           <div class="field">
             <label for="cOrg" data-i18n="modal.cOrg">公司或机构名称</label>
-            <input id="cOrg" type="text" required placeholder="例如：香港上市公司 / ESG 顾问机构" />
+            <input id="cOrg" type="text" required placeholder="例如：香港上市公司 / ESG 顾问行" />
           </div>
           <div class="field">
-            <label for="cEmail" data-i18n="modal.cEmail">机构邮箱</label>
+            <label for="cEmail" data-i18n="modal.cEmail">工作邮箱</label>
             <input id="cEmail" type="email" required placeholder="name@company.com.hk" />
           </div>
-          <button type="submit" class="btn btn-primary btn-full" style="margin-top: 6px;" data-i18n="modal.submit">提交预约（演示）</button>
+          <button type="submit" class="btn btn-emerald btn-full" style="margin-top: 6px;" data-i18n="modal.submit">提交预约</button>
         </form>
         <div id="contactSuccess" class="notice-success" hidden data-i18n="modal.success">
-          ✓ 已收到预约信息（演示模式不会发送外部网络请求）。
+          ✓ 已收到预约信息！我们将尽快与您联系。
         </div>
       </div>
     </div>
