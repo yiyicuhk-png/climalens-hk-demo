@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClimaLens HK — 香港气候物理风险量化</title>
+  <title>ClimaLens HK — 香港氣候物理風險量化平台</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,11 +20,11 @@
       </a>
       <div class="nav-actions">
         <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
-          <button class="lang-btn" data-lang="zh-HK" type="button">繁</button>
-          <button class="lang-btn active" data-lang="zh-CN" type="button">简</button>
+          <button class="lang-btn active" data-lang="zh-HK" type="button">繁</button>
+          <button class="lang-btn" data-lang="zh-CN" type="button">简</button>
           <button class="lang-btn" data-lang="en" type="button">EN</button>
         </div>
-        <button id="openContactBtn" class="btn-outline" type="button" data-i18n="nav.demo">预约演示</button>
+        <button id="openContactBtn" class="btn-outline" type="button" data-i18n="nav.demo">預約示範</button>
       </div>
     </div>
   </header>
@@ -32,13 +32,13 @@
   <!-- 极简居中 Hero -->
   <section class="hero">
     <div class="container hero-inner">
-      <span class="eyebrow" data-i18n="hero.eyebrow">ISSB IFRS S2 · HKEX 气候披露</span>
-      <h1 data-i18n="hero.title">30 秒量化香港资产气候物理风险</h1>
+      <span class="eyebrow" data-i18n="hero.eyebrow">ISSB IFRS S2 · 港交所 HKEX 氣候披露</span>
+      <h1 data-i18n="hero.title">輸入地址，30 秒量化氣候物理風險</h1>
       <p class="hero-sub" data-i18n="hero.sub">
-        实时接入公开 CMIP6 气候模型与卫星地形，量化财务冲击并导出合规底稿。
+        實時接入公開 CMIP6 氣候模型與衛星地形，測算香港及大灣區資產風險並匯出合規底稿。
       </p>
       <div class="hero-cta">
-        <a href="#workbench" class="btn-primary" data-i18n="hero.cta">立即评估资产</a>
+        <a href="#workbench" class="btn-primary" data-i18n="hero.cta">立即評估資產</a>
       </div>
     </div>
   </section>
@@ -46,25 +46,38 @@
   <!-- 核心评估工作台 -->
   <main id="workbench" class="workbench">
     <div class="container">
-      <!-- 极简 3 步控制栏（带清晰步骤标注与术语引导） -->
+      <!-- 顶部主搜索栏：直接输地址，彻底免手填经纬度 -->
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input id="addressInput" type="text" autocomplete="off" placeholder="輸入香港或大灣區大廈、屋苑、廠房地址（例如：中環國際金融中心、香港科學園）" />
+          <button id="searchBtn" class="btn-primary btn-sm" type="button" data-i18n="search.btn">搜尋地址</button>
+          <div id="searchDropdown" class="search-dropdown" hidden></div>
+        </div>
+      </div>
+
+      <!-- 极简控制条：示范快选 + 情景 + 年份 + 选填财务参数 / 批量CSV -->
       <div class="control-strip">
         <div class="control-left">
           <div class="ctrl-group">
-            <span class="ctrl-label" data-i18n="step.s1">1. 选择示范资产（或点地图）</span>
+            <span class="ctrl-label" data-i18n="step.s1">快速示範（或直接點擊地圖）</span>
             <div class="segmented" id="presetGroup" aria-label="Asset Presets">
-              <button class="seg-btn active" data-preset="central" data-i18n="p.central" type="button">中环</button>
-              <button class="seg-btn" data-preset="kwaiTsing" data-i18n="p.kwaiTsing" type="button">葵涌码头</button>
-              <button class="seg-btn" data-preset="hkstp" data-i18n="p.hkstp" type="button">科学园</button>
+              <button class="seg-btn active" data-preset="central" data-i18n="p.central" type="button">中環</button>
+              <button class="seg-btn" data-preset="kwaiTsing" data-i18n="p.kwaiTsing" type="button">葵涌碼頭</button>
+              <button class="seg-btn" data-preset="hkstp" data-i18n="p.hkstp" type="button">科學園</button>
               <button class="seg-btn" data-preset="qianhai" data-i18n="p.qianhai" type="button">前海</button>
             </div>
           </div>
 
           <div class="ctrl-group">
             <span class="ctrl-label">
-              <span data-i18n="step.s2">2. IPCC 气候情景</span>
+              <span data-i18n="step.s2">IPCC 氣候情景</span>
               <span class="tip-wrap" tabindex="0">
                 <span class="tip-dot">?</span>
-                <span class="tip-pop" data-i18n="tip.ssp">SSP1-2.6：低碳转型（升温&lt;2°C）；SSP2-4.5：当前政策基准（~2.7°C）；SSP5-8.5：高排放极端情景（&gt;4°C）。</span>
+                <span class="tip-pop" data-i18n="tip.ssp">SSP1-2.6：低碳轉型（升溫&lt;2°C）；SSP2-4.5：現行基準（~2.7°C）；SSP5-8.5：高排放極端（&gt;4°C）。</span>
               </span>
             </span>
             <div class="segmented" id="scenarioGroup" aria-label="IPCC Scenario">
@@ -76,10 +89,10 @@
 
           <div class="ctrl-group">
             <span class="ctrl-label">
-              <span data-i18n="step.s3">3. 评估年份</span>
+              <span data-i18n="step.s3">評估年份</span>
               <span class="tip-wrap" tabindex="0">
                 <span class="tip-dot">?</span>
-                <span class="tip-pop" data-i18n="tip.year">对应港交所 IFRS S2 披露要求的短期（2030）、中期（2050）与长期（2080）时间跨度。</span>
+                <span class="tip-pop" data-i18n="tip.year">對應港交所 IFRS S2 披露要求的短期（2030）、中期（2050）與長期（2080）時間跨度。</span>
               </span>
             </span>
             <div class="segmented" id="yearGroup" aria-label="Horizon Year">
@@ -91,48 +104,27 @@
         </div>
 
         <div class="control-right">
-          <button id="toggleCustomBtn" class="btn-outline btn-sm" type="button" data-i18n="wb.custom">填写自有资产 ▾</button>
+          <button id="toggleFinBtn" class="btn-outline btn-sm" type="button" data-i18n="wb.fin">財務參數（選填）▾</button>
           <button id="toggleBatchBtn" class="btn-ghost btn-sm" type="button" data-i18n="wb.batch">批量 CSV</button>
         </div>
       </div>
 
-      <!-- 折叠：人工填写自有资产参数（每项都有清晰含义、单位与填法说明） -->
-      <div id="customBar" class="drawer-panel" hidden>
-        <div class="drawer-guide" data-i18n="custom.guide">
-          填入您需要评估的物业或工厂信息。<strong>不知道经纬度？</strong>可直接点击下方地图上目标建筑的位置，坐标会自动填入。
-        </div>
-        <div class="drawer-grid">
+      <!-- 极简选填财务参数抽屉（仅保留 2 个真正影响 IFRS S2 财务核算的可选项） -->
+      <div id="finBar" class="drawer-panel" hidden>
+        <div class="fin-grid">
           <div class="field-item">
-            <label for="assetName" data-i18n="f.name">资产名称</label>
-            <input type="text" id="assetName" value="中环国际金融区甲级写字楼" />
-            <small data-i18n="f.nameHelp">写字楼、工厂或仓库名称，用于报告抬头</small>
+            <label for="assetValue" data-i18n="f.val">資產估值（百萬港元，選填）</label>
+            <input type="number" id="assetValue" min="0" step="10" value="500" placeholder="留空則僅顯示年化損毀百分比" />
+            <small data-i18n="f.valHelp">僅在需要換算港元損失金額（CVaR）時填寫，如填 500 = 5 億港元；不填不影響風險評分</small>
           </div>
           <div class="field-item">
-            <label for="assetLat" data-i18n="f.lat">纬度 (Latitude)</label>
-            <input type="number" id="assetLat" step="0.0001" value="22.2855" />
-            <small data-i18n="f.latHelp">北纬十进制度数（香港约 22.15–22.56）</small>
-          </div>
-          <div class="field-item">
-            <label for="assetLng" data-i18n="f.lng">经度 (Longitude)</label>
-            <input type="number" id="assetLng" step="0.0001" value="114.1581" />
-            <small data-i18n="f.lngHelp">东经十进制度数（香港约 113.83–114.41）</small>
-          </div>
-          <div class="field-item">
-            <label for="assetValue" data-i18n="f.val">资产估值（百万港币）</label>
-            <input type="number" id="assetValue" min="1" step="10" value="500" />
-            <small data-i18n="f.valHelp">账面或投保价值，如填 500 = 5 亿 HK$，用于算 CVaR</small>
-          </div>
-          <div class="field-item">
-            <label for="assetClass" data-i18n="f.cls">建筑用途（EU JRC 曲线）</label>
+            <label for="assetClass" data-i18n="f.cls">建築用途（歐盟 JRC 損毀曲線，預設商業）</label>
             <select id="assetClass">
-              <option value="commercial" data-i18n="cls.comm">商业建筑（写字楼/商场/酒店）</option>
-              <option value="industrial" data-i18n="cls.ind">工业/物流（厂房/码头/数据中心）</option>
-              <option value="residential" data-i18n="cls.res">住宅物业（公寓/住宅楼）</option>
+              <option value="commercial" data-i18n="cls.comm">商業建築（寫字樓／商場／酒店）</option>
+              <option value="industrial" data-i18n="cls.ind">工業／物流（廠房／碼頭／數據中心）</option>
+              <option value="residential" data-i18n="cls.res">住宅物業（屋苑／住宅大廈）</option>
             </select>
-            <small data-i18n="f.clsHelp">不同建筑用途对应不同的欧盟 JRC 洪水损毁比例</small>
-          </div>
-          <div class="field-action">
-            <button id="applyCustomBtn" class="btn-primary btn-sm" type="button" data-i18n="wb.apply">开始测算</button>
+            <small data-i18n="f.clsHelp">不同建築用途對應不同的歐盟 JRC 亞洲區洪水損毀比例，修改後自動重算</small>
           </div>
         </div>
       </div>
@@ -142,7 +134,7 @@
         <div class="surface map-box">
           <div id="map" class="map-canvas"></div>
           <div class="map-caption">
-            <span id="mapHintText" data-i18n="wb.mapHint">点击地图任意位置自动填入坐标并实时测算</span>
+            <span id="mapHintText" data-i18n="wb.mapHint">亦可在地圖上任意點擊位置即時測算</span>
             <span class="mono" id="coordMeta">22.2855°N, 114.1581°E · -- m</span>
           </div>
         </div>
@@ -150,7 +142,7 @@
         <div class="surface result-card">
           <div class="result-head">
             <div>
-              <h2 id="assetTitle">中环国际金融区甲级写字楼</h2>
+              <h2 id="assetTitle">中環國際金融區甲級寫字樓</h2>
               <span class="sub-meta" id="scenarioSub">SSP2-4.5 · 2050 · HK$ 500M</span>
             </div>
             <span id="apiDot" class="api-pill">LIVE</span>
@@ -159,10 +151,10 @@
           <div class="hero-kpis">
             <div class="kpi">
               <span class="kpi-label">
-                <span data-i18n="kpi.risk">综合气候风险</span>
+                <span data-i18n="kpi.risk">綜合氣候風險</span>
                 <span class="tip-wrap" tabindex="0">
                   <span class="tip-dot">?</span>
-                  <span class="tip-pop" data-i18n="tip.risk">0–100 分：&lt;45 低风险，45–69 中风险，≥70 高风险。由台风、暴雨、风暴潮、高温及边坡加权计算。</span>
+                  <span class="tip-pop" data-i18n="tip.risk">0–100 分：&lt;45 低風險，45–69 中風險，≥70 高風險。綜合颱風、暴雨、風暴潮、酷熱及山泥傾瀉加權計算。</span>
                 </span>
               </span>
               <div class="kpi-val-line">
@@ -172,10 +164,10 @@
             </div>
             <div class="kpi">
               <span class="kpi-label">
-                <span data-i18n="kpi.cvar">预期年化损失 (CVaR)</span>
+                <span id="cvarLabelText" data-i18n="kpi.cvar">預期年化損失 (CVaR)</span>
                 <span class="tip-wrap" tabindex="0">
                   <span class="tip-dot">?</span>
-                  <span class="tip-pop" data-i18n="tip.cvar">基于您填入的资产估值与欧盟 JRC 损毁曲线，测算极端天气造成的预期年均财务损失。</span>
+                  <span class="tip-pop" data-i18n="tip.cvar">基於歐盟 JRC 損毀曲線與資產估值測算的預期年均財務損失；若未填估值則顯示年化損毀率。</span>
                 </span>
               </span>
               <div class="kpi-val-line">
@@ -191,38 +183,35 @@
 
           <div class="result-foot">
             <span class="source-note" id="sourceSummary">CMIP6 · Copernicus DEM · EU JRC</span>
-            <button id="openReportBtn" class="btn-primary btn-sm" type="button" data-i18n="wb.report">导出 IFRS S2 报告</button>
+            <button id="openReportBtn" class="btn-primary btn-sm" type="button" data-i18n="wb.report">匯出 IFRS S2 報告</button>
           </div>
         </div>
       </div>
 
-      <!-- 视图 B：极简批量 CSV 评估（带清晰的字段填写指南 + 模板下载） -->
+      <!-- 视图 B：极简批量 CSV 评估 -->
       <div id="batchView" class="surface batch-box" hidden>
         <div class="batch-head">
           <div>
-            <h2 data-i18n="batch.title">资产组合批量评估</h2>
-            <p class="sub-meta" id="batchStatus" data-i18n="batch.idle">先下载标准 CSV 模板填入资产，或一键试算 5 项香港示范资产。</p>
+            <h2 data-i18n="batch.title">資產組合批量評估</h2>
+            <p class="sub-meta" id="batchStatus" data-i18n="batch.idle">可下載標準 CSV 範本填入資產地址，或一鍵試算 5 項香港示範資產。</p>
           </div>
           <div class="batch-btns">
-            <button id="downloadTplBtn" class="btn-ghost btn-sm" type="button" data-i18n="batch.tpl">下载 CSV 模板</button>
-            <button id="loadSampleBatchBtn" class="btn-primary btn-sm" type="button" data-i18n="batch.sample">试算 5 项香港资产</button>
+            <button id="downloadTplBtn" class="btn-ghost btn-sm" type="button" data-i18n="batch.tpl">下載 CSV 範本</button>
+            <button id="loadSampleBatchBtn" class="btn-primary btn-sm" type="button" data-i18n="batch.sample">試算 5 項香港資產</button>
             <label class="btn-outline btn-sm" style="cursor:pointer;">
-              <span data-i18n="batch.upload">上传 CSV</span>
+              <span data-i18n="batch.upload">上載 CSV</span>
               <input type="file" id="csvFileInput" accept=".csv" hidden />
             </label>
-            <button id="exportBatchCsvBtn" class="btn-ghost btn-sm" type="button" disabled data-i18n="batch.export">导出结果</button>
+            <button id="exportBatchCsvBtn" class="btn-ghost btn-sm" type="button" disabled data-i18n="batch.export">匯出結果</button>
           </div>
         </div>
 
-        <!-- 清晰简洁的 CSV 列含义说明 -->
         <div class="csv-guide">
-          <div class="csv-guide-title" data-i18n="batch.guideTitle">CSV 表格需包含以下 5 列（按顺序，第一行为表头）：</div>
+          <div class="csv-guide-title" data-i18n="batch.guideTitle">CSV 表格只需填寫資產地址（估值與用途為選填）：</div>
           <div class="csv-cols">
-            <div><code>name</code> <span data-i18n="bg.name">资产名称（如：中环写字楼）</span></div>
-            <div><code>lat</code> <span data-i18n="bg.lat">十进制纬度（如：22.2855）</span></div>
-            <div><code>lng</code> <span data-i18n="bg.lng">十进制经度（如：114.1581）</span></div>
-            <div><code>value_hkd_m</code> <span data-i18n="bg.val">资产估值/百万港币（如：500）</span></div>
-            <div><code>asset_class</code> <span data-i18n="bg.cls">用途：commercial / industrial / residential</span></div>
+            <div><code>address</code> <span data-i18n="bg.addr">大廈名稱或地址（必填，系統自動定位）</span></div>
+            <div><code>value_hkd_m</code> <span data-i18n="bg.val">資產估值／百萬港元（選填，留空顯示損毀%）</span></div>
+            <div><code>asset_class</code> <span data-i18n="bg.cls">用途（選填，預設 commercial）</span></div>
           </div>
         </div>
 
@@ -230,10 +219,10 @@
           <table class="clean-table" id="batchTable" hidden>
             <thead>
               <tr>
-                <th data-i18n="bt.name">资产</th>
+                <th data-i18n="bt.name">資產</th>
                 <th data-i18n="bt.elev">海拔</th>
-                <th data-i18n="bt.score">风险评分</th>
-                <th data-i18n="bt.cvar">预期年化损失 (CVaR)</th>
+                <th data-i18n="bt.score">風險評分</th>
+                <th data-i18n="bt.cvar">預期年化損失 (CVaR)</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -257,7 +246,7 @@
         <span>·</span>
         <span>HKEX Appendix C2</span>
       </div>
-      <div class="footer-copy">© 2026 ClimaLens HK · v2.3</div>
+      <div class="footer-copy">© 2026 ClimaLens HK · v2.4</div>
     </div>
   </footer>
 
@@ -267,14 +256,14 @@
       <div class="modal-head">
         <div>
           <span class="mono-tag">ISSB IFRS S2 · HKEX APPENDIX C2</span>
-          <h3 data-i18n="modal.reportTitle">气候物理风险评估报告底稿</h3>
+          <h3 data-i18n="modal.reportTitle">氣候物理風險評估報告底稿</h3>
         </div>
         <button id="closeReportBtn" class="icon-close" type="button" aria-label="Close">&times;</button>
       </div>
       <div id="reportContent" class="modal-body"></div>
       <div class="modal-foot">
-        <button id="closeReportBtn2" class="btn-outline btn-sm" type="button" data-i18n="modal.close">关闭</button>
-        <button id="printReportBtn" class="btn-primary btn-sm" type="button" data-i18n="modal.print">打印 / 导出 PDF</button>
+        <button id="closeReportBtn2" class="btn-outline btn-sm" type="button" data-i18n="modal.close">關閉</button>
+        <button id="printReportBtn" class="btn-primary btn-sm" type="button" data-i18n="modal.print">列印／匯出 PDF</button>
       </div>
     </div>
   </div>
@@ -283,26 +272,26 @@
   <div id="contactModal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-box modal-sm">
       <div class="modal-head">
-        <h3 data-i18n="modal.contactTitle">预约机构演示</h3>
+        <h3 data-i18n="modal.contactTitle">預約機構示範</h3>
         <button id="closeContactBtn" class="icon-close" type="button" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <form id="contactForm" class="contact-form">
           <div class="field-item">
-            <label for="cName" data-i18n="ph.name">姓名与职位</label>
-            <input id="cName" type="text" required placeholder="例如：陈总监（ESG 负责人）" />
+            <label for="cName" data-i18n="ph.name">姓名與職位</label>
+            <input id="cName" type="text" required placeholder="例如：陳總監（ESG 負責人）" />
           </div>
           <div class="field-item">
-            <label for="cOrg" data-i18n="ph.org">公司 / 机构名称</label>
-            <input id="cOrg" type="text" required placeholder="例如：香港上市公司 / ESG 顾问行" />
+            <label for="cOrg" data-i18n="ph.org">公司／機構名稱</label>
+            <input id="cOrg" type="text" required placeholder="例如：香港上市公司／ESG 顧問行" />
           </div>
           <div class="field-item">
-            <label for="cEmail" data-i18n="ph.email">工作邮箱</label>
+            <label for="cEmail" data-i18n="ph.email">工作電郵</label>
             <input id="cEmail" type="email" required placeholder="name@company.com.hk" />
           </div>
-          <button type="submit" class="btn-primary" style="width:100%;margin-top:4px;" data-i18n="modal.submit">提交预约</button>
+          <button type="submit" class="btn-primary" style="width:100%;margin-top:4px;" data-i18n="modal.submit">提交預約</button>
         </form>
-        <div id="contactSuccess" class="notice-ok" hidden data-i18n="modal.ok">✓ 已收到预约，我们会尽快与您联系。</div>
+        <div id="contactSuccess" class="notice-ok" hidden data-i18n="modal.ok">✓ 已收到預約申請，我們會盡快與您聯絡。</div>
       </div>
     </div>
   </div>

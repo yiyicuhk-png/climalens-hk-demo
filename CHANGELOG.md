@@ -4,6 +4,13 @@ All notable changes to **ClimaLens HK** will be documented in this file.
 
 The format follows [Semantic Versioning](https://semver.org/).
 
+## [v2.4.0] - 2026-12-30
+
+### Changed (Address-First UX & Optional Financials)
+- **Live Address Search Bar**: Replaced manual latitude/longitude inputs with a live Hong Kong / GBA address search bar powered by OpenStreetMap Nominatim (supports Traditional Chinese, Simplified Chinese, and English building names with instant candidate dropdown).
+- **Optional Financials**: Simplified the drawer to just 2 optional live-updating fields (`Asset Valuation` and `EU JRC Occupancy`). Leaving valuation blank cleanly displays Annual Damage Rate (%) without blocking scoring.
+- **Address-Only Batch CSV**: Upgraded Batch CSV import/template so users only need an `address` column (auto-geocoded live), with `value_hkd_m` and `asset_class` optional.
+
 ## [v2.3.0] - 2026-12-30
 
 ### Added (Hong Kong Traditional Chinese Tri-Lingual Support)
