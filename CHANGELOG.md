@@ -4,6 +4,13 @@ All notable changes to **ClimaLens HK** will be documented in this file.
 
 The format follows [Semantic Versioning](https://semver.org/).
 
+## [v2.2.0] - 2026-12-30
+
+### Added (Guided Input & Field Explanations)
+- **Clear Field Labels & Helper Copy**: Added explicit titles, units, valid Hong Kong coordinate ranges, and purpose explanations for every manual input (`assetName`, `lat`, `lng`, `assetValue` in HK$M, and `assetClass` JRC occupancy curve).
+- **1-2-3 Step Labels & Inline Tooltips**: Added subtle numbered step labels above controls and `?` tooltips explaining IPCC SSP scenarios, IFRS S2 horizon years, risk score tiers, and financial CVaR.
+- **CSV Column Guide & Template Download**: Added a 5-column CSV field reference guide and a 1-click **Download CSV Template** button in Batch CSV mode.
+
 ## [v2.1.0] - 2026-12-30
 
 ### Changed (Minimalist UI Declutter)

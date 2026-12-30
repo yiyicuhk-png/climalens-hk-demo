@@ -1,5 +1,5 @@
 /**
- * ClimaLens HK v2.1 — Minimalist Live Open-Data Climate Risk Engine
+ * ClimaLens HK v2.2 — Minimalist Live Open-Data Climate Risk Engine with Guided Input Help
  * Live Public Data Sources:
  *  - Open-Meteo CMIP6 HighResMIP (EC_Earth3P_HR)
  *  - Open-Meteo Copernicus DEM Elevation API
@@ -50,26 +50,52 @@ const I18N = {
     "hero.title": "30 秒量化香港资产气候物理风险",
     "hero.sub": "实时接入公开 CMIP6 气候模型与卫星地形，量化财务冲击并导出合规底稿。",
     "hero.cta": "立即评估资产",
+    "step.s1": "1. 选择示范资产（或点地图）",
+    "step.s2": "2. IPCC 气候情景",
+    "step.s3": "3. 评估年份",
+    "tip.ssp": "SSP1-2.6：低碳转型（升温<2°C）；SSP2-4.5：当前政策基准（~2.7°C）；SSP5-8.5：高排放极端情景（>4°C）。",
+    "tip.year": "对应港交所 IFRS S2 披露要求的短期（2030）、中期（2050）与长期（2080）时间跨度。",
+    "tip.risk": "0–100 分：<45 低风险，45–69 中风险，≥70 高风险。由台风、暴雨、风暴潮、高温及边坡加权计算。",
+    "tip.cvar": "基于您填入的资产估值与欧盟 JRC 损毁曲线，测算极端天气造成的预期年均财务损失。",
     "p.central": "中环",
     "p.kwaiTsing": "葵涌码头",
     "p.hkstp": "科学园",
     "p.qianhai": "前海",
-    "wb.custom": "自定义",
+    "wb.custom": "填写自有资产 ▾",
+    "wb.customClose": "收起填写栏 ▴",
     "wb.batch": "批量 CSV",
     "wb.single": "返回单资产",
-    "wb.apply": "应用",
-    "cls.comm": "商业建筑",
-    "cls.ind": "工业/物流",
-    "cls.res": "住宅物业",
-    "wb.mapHint": "点击地图任意位置即可实时测算",
+    "wb.apply": "开始测算",
+    "custom.guide": "填入您需要评估的物业或工厂信息。<strong>不知道经纬度？</strong>可直接点击下方地图上目标建筑的位置，坐标会自动填入。",
+    "f.name": "资产名称",
+    "f.nameHelp": "写字楼、工厂或仓库名称，用于报告抬头",
+    "f.lat": "纬度 (Latitude)",
+    "f.latHelp": "北纬十进制度数（香港约 22.15–22.56）",
+    "f.lng": "经度 (Longitude)",
+    "f.lngHelp": "东经十进制度数（香港约 113.83–114.41）",
+    "f.val": "资产估值（百万港币）",
+    "f.valHelp": "账面或投保价值，如填 500 = 5 亿 HK$，用于算 CVaR",
+    "f.cls": "建筑用途（EU JRC 曲线）",
+    "f.clsHelp": "不同建筑用途对应不同的欧盟 JRC 洪水损毁比例",
+    "cls.comm": "商业建筑（写字楼/商场/酒店）",
+    "cls.ind": "工业/物流（厂房/码头/数据中心）",
+    "cls.res": "住宅物业（公寓/住宅楼）",
+    "wb.mapHint": "点击地图任意位置自动填入坐标并实时测算",
     "kpi.risk": "综合气候风险",
     "kpi.cvar": "预期年化损失 (CVaR)",
     "wb.report": "导出 IFRS S2 报告",
     "batch.title": "资产组合批量评估",
-    "batch.idle": "支持导入资产 CSV 或一键试算 5 项香港示范资产。",
+    "batch.idle": "先下载标准 CSV 模板填入资产，或一键试算 5 项香港示范资产。",
+    "batch.tpl": "下载 CSV 模板",
     "batch.sample": "试算 5 项香港资产",
     "batch.upload": "上传 CSV",
-    "batch.export": "导出 CSV",
+    "batch.export": "导出结果",
+    "batch.guideTitle": "CSV 表格需包含以下 5 列（按顺序，第一行为表头）：",
+    "bg.name": "资产名称（如：中环写字楼）",
+    "bg.lat": "十进制纬度（如：22.2855）",
+    "bg.lng": "十进制经度（如：114.1581）",
+    "bg.val": "资产估值/百万港币（如：500）",
+    "bg.cls": "用途：commercial / industrial / residential",
     "bt.name": "资产",
     "bt.elev": "海拔",
     "bt.score": "风险评分",
@@ -81,7 +107,9 @@ const I18N = {
     "modal.submit": "提交预约",
     "modal.ok": "✓ 已收到预约，我们会尽快与您联系。",
     "ph.name": "姓名与职位",
+    "ph.nameEx": "例如：陈总监（ESG 负责人）",
     "ph.org": "公司 / 机构名称",
+    "ph.orgEx": "例如：香港上市公司 / ESG 顾问行",
     "ph.email": "工作邮箱"
   },
   en: {
@@ -89,28 +117,54 @@ const I18N = {
     "nav.demo": "Book Demo",
     "hero.eyebrow": "ISSB IFRS S2 · HKEX Climate Disclosure",
     "hero.title": "Quantify Hong Kong Climate Risk in 30 Seconds",
-    "hero.sub": "Live public CMIP6 climate grids and satellite elevation to estimate CVaR and export audit-ready disclosure drafts.",
+    "hero.sub": "Live public CMIP6 climate grids and satellite elevation to estimate CVaR and export audit-ready drafts.",
     "hero.cta": "Assess an Asset",
+    "step.s1": "1. Pick Preset (or Click Map)",
+    "step.s2": "2. IPCC Scenario",
+    "step.s3": "3. Horizon Year",
+    "tip.ssp": "SSP1-2.6: Low emissions (<2°C); SSP2-4.5: Baseline (~2.7°C); SSP5-8.5: High emissions (>4°C).",
+    "tip.year": "Aligns with HKEX / IFRS S2 short-term (2030), medium-term (2050), and long-term (2080) horizons.",
+    "tip.risk": "0–100 scale: <45 Low, 45–69 Moderate, ≥70 High. Weighted across typhoon, rainfall, storm surge, heat, and slope.",
+    "tip.cvar": "Expected Annual Loss estimated from your asset valuation and EU JRC Asia flood depth-damage curves.",
     "p.central": "Central",
     "p.kwaiTsing": "Kwai Tsing",
     "p.hkstp": "HKSTP",
     "p.qianhai": "Qianhai",
-    "wb.custom": "Custom",
+    "wb.custom": "Enter Own Asset ▾",
+    "wb.customClose": "Hide Inputs ▴",
     "wb.batch": "Batch CSV",
     "wb.single": "Single Asset",
-    "wb.apply": "Apply",
-    "cls.comm": "Commercial",
-    "cls.ind": "Industrial",
-    "cls.res": "Residential",
-    "wb.mapHint": "Click anywhere on the map for live scoring",
+    "wb.apply": "Run Scoring",
+    "custom.guide": "Enter your property or facility details below. <strong>Don't know the coordinates?</strong> Just click the building on the map below to auto-fill latitude &amp; longitude.",
+    "f.name": "Asset Name",
+    "f.nameHelp": "Building, factory, or warehouse name shown on the report",
+    "f.lat": "Latitude",
+    "f.latHelp": "Decimal degrees North (Hong Kong ~22.15–22.56)",
+    "f.lng": "Longitude",
+    "f.lngHelp": "Decimal degrees East (Hong Kong ~113.83–114.41)",
+    "f.val": "Valuation (HK$ Millions)",
+    "f.valHelp": "Book or insured value (e.g. 500 = HK$500M) for CVaR",
+    "f.cls": "Occupancy (EU JRC Curve)",
+    "f.clsHelp": "Selects the matching EU JRC Asia flood damage curve",
+    "cls.comm": "Commercial (Office / Retail / Hotel)",
+    "cls.ind": "Industrial (Factory / Port / Data Center)",
+    "cls.res": "Residential (Apartment / Housing)",
+    "wb.mapHint": "Click anywhere on the map to auto-fill coordinates & score live",
     "kpi.risk": "Physical Risk Score",
     "kpi.cvar": "Expected Annual Loss (CVaR)",
     "wb.report": "Export IFRS S2 Draft",
     "batch.title": "Portfolio Batch Assessment",
-    "batch.idle": "Upload an asset CSV or run a 5-asset Hong Kong sample portfolio.",
+    "batch.idle": "Download the CSV template to fill your assets, or test 5 Hong Kong sample assets.",
+    "batch.tpl": "Download CSV Template",
     "batch.sample": "Run 5 HK Assets",
     "batch.upload": "Upload CSV",
-    "batch.export": "Export CSV",
+    "batch.export": "Export Results",
+    "batch.guideTitle": "Your CSV file should contain these 5 columns (with header row):",
+    "bg.name": "Asset name (e.g. Central Office)",
+    "bg.lat": "Decimal latitude (e.g. 22.2855)",
+    "bg.lng": "Decimal longitude (e.g. 114.1581)",
+    "bg.val": "Valuation in HK$M (e.g. 500)",
+    "bg.cls": "Type: commercial / industrial / residential",
     "bt.name": "Asset",
     "bt.elev": "Elevation",
     "bt.score": "Risk Score",
@@ -122,7 +176,9 @@ const I18N = {
     "modal.submit": "Submit",
     "modal.ok": "✓ Request received. We will reach out shortly.",
     "ph.name": "Name & Title",
+    "ph.nameEx": "e.g. Alex Chan (Head of ESG)",
     "ph.org": "Company / Institution",
+    "ph.orgEx": "e.g. HKEX Listed Co. / ESG Advisory",
     "ph.email": "Work Email"
   }
 };
@@ -362,14 +418,23 @@ async function runBatch(items) {
     : `Scored ${items.length} assets · Total CVaR: HK$ ${totalCvar.toFixed(2)}M (${SCENARIO_SCALE[state.scenario].label} · ${state.year})`;
 }
 
+function downloadCsvTemplate() {
+  const csv = "name,lat,lng,value_hkd_m,asset_class\n" +
+    SAMPLE_PORTFOLIO.map((x) => `"${state.lang === "zh" ? x.name : x.nameEn}",${x.lat},${x.lng},${x.value},${x.assetClass}`).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+  a.download = "climalens_hk_template.csv";
+  a.click();
+}
+
 function openReport() {
   if (!latestResult) return;
   const r = latestResult;
   const sc = SCENARIO_SCALE[state.scenario].label;
   const today = new Date().toISOString().slice(0, 10);
   const isEn = state.lang === "en";
-
   const clsZh = { commercial: "商业建筑", industrial: "工业/物流", residential: "住宅物业" }[state.assetClass] || state.assetClass;
+
   document.getElementById("reportContent").innerHTML = isEn ? `
     <div class="report-section">
       <h4>1. Asset &amp; Scenario</h4>
@@ -420,6 +485,11 @@ function openReport() {
   m.setAttribute("aria-hidden", "false");
 }
 
+function updateCustomBtnLabel() {
+  const hidden = document.getElementById("customBar").hasAttribute("hidden");
+  document.getElementById("toggleCustomBtn").textContent = I18N[state.lang][hidden ? "wb.custom" : "wb.customClose"];
+}
+
 function applyLang() {
   const dict = I18N[state.lang];
   document.documentElement.lang = state.lang === "zh" ? "zh-HK" : "en";
@@ -427,12 +497,12 @@ function applyLang() {
   document.getElementById("langToggle").textContent = state.lang === "zh" ? "EN" : "中文";
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const k = el.getAttribute("data-i18n");
-    if (dict[k]) el.textContent = dict[k];
+    if (dict[k]) el.innerHTML = dict[k];
   });
+  updateCustomBtnLabel();
   document.getElementById("toggleBatchBtn").textContent = state.mode === "single" ? dict["wb.batch"] : dict["wb.single"];
-  document.getElementById("cName").placeholder = dict["ph.name"];
-  document.getElementById("cOrg").placeholder = dict["ph.org"];
-  document.getElementById("cEmail").placeholder = dict["ph.email"];
+  document.getElementById("cName").placeholder = dict["ph.nameEx"];
+  document.getElementById("cOrg").placeholder = dict["ph.orgEx"];
 
   if (state.presetKey && PRESETS[state.presetKey]) {
     state.name = state.lang === "zh" ? PRESETS[state.presetKey].name : PRESETS[state.presetKey].nameEn;
@@ -484,6 +554,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const hidden = customBar.hasAttribute("hidden");
     customBar.toggleAttribute("hidden", !hidden);
     customBtn.classList.toggle("active", hidden);
+    updateCustomBtnLabel();
   });
 
   document.getElementById("applyCustomBtn").addEventListener("click", () => {
@@ -508,6 +579,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!isBatch && map) setTimeout(() => map.invalidateSize(), 80);
   });
 
+  document.getElementById("downloadTplBtn").addEventListener("click", downloadCsvTemplate);
   document.getElementById("loadSampleBatchBtn").addEventListener("click", () => runBatch(SAMPLE_PORTFOLIO));
   document.getElementById("exportBatchCsvBtn").addEventListener("click", () => {
     if (!batchResults.length) return;
