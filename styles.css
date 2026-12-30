@@ -12,7 +12,7 @@
   --high: #b91c1c;
   --high-bg: #fef2f2;
   --radius: 12px;
-  --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', 'Noto Sans TC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -64,6 +64,31 @@ body {
 .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--brand); }
 .brand-name strong { color: var(--brand); }
 .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+.lang-switch {
+  display: inline-flex;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.lang-btn:hover { color: var(--ink); }
+.lang-btn.active {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
 
 /* Buttons */
 button, .btn-primary, .btn-outline, .btn-ghost {

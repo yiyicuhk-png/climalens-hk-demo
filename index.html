@@ -6,7 +6,7 @@
   <title>ClimaLens HK — 香港气候物理风险量化</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -19,7 +19,11 @@
         <span class="brand-name">ClimaLens <strong>HK</strong></span>
       </a>
       <div class="nav-actions">
-        <button id="langToggle" class="btn-ghost" type="button">EN</button>
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="zh-HK" type="button">繁</button>
+          <button class="lang-btn active" data-lang="zh-CN" type="button">简</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+        </div>
         <button id="openContactBtn" class="btn-outline" type="button" data-i18n="nav.demo">预约演示</button>
       </div>
     </div>
@@ -253,7 +257,7 @@
         <span>·</span>
         <span>HKEX Appendix C2</span>
       </div>
-      <div class="footer-copy">© 2026 ClimaLens HK · v2.2</div>
+      <div class="footer-copy">© 2026 ClimaLens HK · v2.3</div>
     </div>
   </footer>
 

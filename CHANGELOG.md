@@ -4,6 +4,12 @@ All notable changes to **ClimaLens HK** will be documented in this file.
 
 The format follows [Semantic Versioning](https://semver.org/).
 
+## [v2.3.0] - 2026-12-30
+
+### Added (Hong Kong Traditional Chinese Tri-Lingual Support)
+- **Full `繁 / 简 / EN` Switcher**: Upgraded navbar language control to a 3-way segmented toggle (`繁體中文 zh-HK` · `简体中文 zh-CN` · `English`), defaulting to Hong Kong Traditional Chinese.
+- **Authentic HK Terminology**: Added `Noto Sans TC` typography and localized Hong Kong ESG/financial terms (e.g., `寫字樓`, `貨櫃碼頭`, `山泥傾瀉`, `酷熱天氣日數`, `百萬港元`, `匯出報告`, `預約示範`) across the entire app, Chart.js labels, CSV templates, and IFRS S2 report drafts.
+
 ## [v2.2.0] - 2026-12-30
 
 ### Added (Guided Input & Field Explanations)

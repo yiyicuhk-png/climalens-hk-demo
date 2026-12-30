@@ -1,5 +1,5 @@
 /**
- * ClimaLens HK v2.2 — Minimalist Live Open-Data Climate Risk Engine with Guided Input Help
+ * ClimaLens HK v2.3 — Minimalist Live Open-Data Climate Risk Engine (繁 / 简 / EN)
  * Live Public Data Sources:
  *  - Open-Meteo CMIP6 HighResMIP (EC_Earth3P_HR)
  *  - Open-Meteo Copernicus DEM Elevation API
@@ -8,18 +8,38 @@
  */
 
 const PRESETS = {
-  central: { name: "中环国际金融区甲级写字楼", nameEn: "Central IFC District Office", lat: 22.2855, lng: 114.1581, value: 500, assetClass: "commercial" },
-  kwaiTsing: { name: "葵涌货柜码头物流枢纽", nameEn: "Kwai Tsing Container Hub", lat: 22.3401, lng: 114.1225, value: 850, assetClass: "industrial" },
-  hkstp: { name: "香港科学园研发大楼", nameEn: "HKSTP Shatin R&D Building", lat: 22.4265, lng: 114.2108, value: 320, assetClass: "commercial" },
-  qianhai: { name: "深圳前海供应链中心", nameEn: "Shenzhen Qianhai Logistics", lat: 22.5210, lng: 113.8980, value: 420, assetClass: "industrial" }
+  central: {
+    "zh-HK": "中環國際金融區甲級寫字樓",
+    "zh-CN": "中环国际金融区甲级写字楼",
+    en: "Central IFC District Office",
+    lat: 22.2855, lng: 114.1581, value: 500, assetClass: "commercial"
+  },
+  kwaiTsing: {
+    "zh-HK": "葵涌貨櫃碼頭物流樞紐",
+    "zh-CN": "葵涌货柜码头物流枢纽",
+    en: "Kwai Tsing Container Hub",
+    lat: 22.3401, lng: 114.1225, value: 850, assetClass: "industrial"
+  },
+  hkstp: {
+    "zh-HK": "香港科學園研發大樓",
+    "zh-CN": "香港科学园研发大楼",
+    en: "HKSTP Shatin R&D Building",
+    lat: 22.4265, lng: 114.2108, value: 320, assetClass: "commercial"
+  },
+  qianhai: {
+    "zh-HK": "深圳前海供應鏈中心",
+    "zh-CN": "深圳前海供应链中心",
+    en: "Shenzhen Qianhai Logistics",
+    lat: 22.5210, lng: 113.8980, value: 420, assetClass: "industrial"
+  }
 };
 
 const SAMPLE_PORTFOLIO = [
-  { name: "中环甲级写字楼", nameEn: "Central Office", lat: 22.2855, lng: 114.1581, value: 500, assetClass: "commercial" },
-  { name: "葵涌货柜码头", nameEn: "Kwai Tsing Port", lat: 22.3401, lng: 114.1225, value: 850, assetClass: "industrial" },
-  { name: "香港科学园", nameEn: "HKSTP Shatin", lat: 22.4265, lng: 114.2108, value: 320, assetClass: "commercial" },
-  { name: "将军澳数据中心", nameEn: "TKO Data Center", lat: 22.2816, lng: 114.2738, value: 600, assetClass: "industrial" },
-  { name: "尖沙咀商业物业", nameEn: "Tsim Sha Tsui Retail", lat: 22.2950, lng: 114.1688, value: 450, assetClass: "commercial" }
+  { "zh-HK": "中環甲級寫字樓", "zh-CN": "中环甲级写字楼", en: "Central Office", lat: 22.2855, lng: 114.1581, value: 500, assetClass: "commercial" },
+  { "zh-HK": "葵涌貨櫃碼頭", "zh-CN": "葵涌货柜码头", en: "Kwai Tsing Port", lat: 22.3401, lng: 114.1225, value: 850, assetClass: "industrial" },
+  { "zh-HK": "香港科學園", "zh-CN": "香港科学园", en: "HKSTP Shatin", lat: 22.4265, lng: 114.2108, value: 320, assetClass: "commercial" },
+  { "zh-HK": "將軍澳數據中心", "zh-CN": "将军澳数据中心", en: "TKO Data Center", lat: 22.2816, lng: 114.2738, value: 600, assetClass: "industrial" },
+  { "zh-HK": "尖沙咀商業物業", "zh-CN": "尖沙咀商业物业", en: "Tsim Sha Tsui Retail", lat: 22.2950, lng: 114.1688, value: 450, assetClass: "commercial" }
 ];
 
 const JRC_ASIA_CURVES = {
@@ -42,8 +62,78 @@ const SCENARIO_SCALE = {
 
 const YEAR_SCALE = { "2030": 0.72, "2050": 1.00, "2080": 1.38 };
 
+// Tri-lingual Dictionary: Hong Kong Traditional Chinese (zh-HK), Simplified Chinese (zh-CN), English (en)
 const I18N = {
-  zh: {
+  "zh-HK": {
+    "page.title": "ClimaLens HK — 香港氣候物理風險量化平台",
+    "nav.demo": "預約示範",
+    "hero.eyebrow": "ISSB IFRS S2 · 港交所 HKEX 氣候披露",
+    "hero.title": "30 秒量化香港資產氣候物理風險",
+    "hero.sub": "實時接入公開 CMIP6 氣候模型與衛星地形，量化財務衝擊並匯出合規底稿。",
+    "hero.cta": "立即評估資產",
+    "step.s1": "1. 選擇示範資產（或點擊地圖）",
+    "step.s2": "2. IPCC 氣候情景",
+    "step.s3": "3. 評估年份",
+    "tip.ssp": "SSP1-2.6：低碳轉型（升溫<2°C）；SSP2-4.5：現行政策基準（~2.7°C）；SSP5-8.5：高排放極端情景（>4°C）。",
+    "tip.year": "對應港交所 IFRS S2 披露要求的短期（2030）、中期（2050）與長期（2080）時間跨度。",
+    "tip.risk": "0–100 分：<45 低風險，45–69 中風險，≥70 高風險。綜合颱風、暴雨、風暴潮、酷熱及山泥傾瀉加權計算。",
+    "tip.cvar": "根據您填寫的資產估值與歐盟 JRC 損毀曲線，測算極端天氣造成的預期年均財務損失。",
+    "p.central": "中環",
+    "p.kwaiTsing": "葵涌碼頭",
+    "p.hkstp": "科學園",
+    "p.qianhai": "前海",
+    "wb.custom": "填寫自有資產 ▾",
+    "wb.customClose": "收起填寫欄 ▴",
+    "wb.batch": "批量 CSV",
+    "wb.single": "返回單一資產",
+    "wb.apply": "開始測算",
+    "custom.guide": "填入您需要評估的物業或廠房資料。<strong>不清楚經緯度？</strong>可直接點擊下方地圖上目標建築的位置，系統將自動填入座標。",
+    "f.name": "資產名稱",
+    "f.nameHelp": "寫字樓、廠房或倉庫名稱，將顯示於報告抬頭",
+    "f.lat": "緯度 (Latitude)",
+    "f.latHelp": "北緯十進制度數（香港約 22.15–22.56）",
+    "f.lng": "經度 (Longitude)",
+    "f.lngHelp": "東經十進制度數（香港約 113.83–114.41）",
+    "f.val": "資產估值（百萬港元）",
+    "f.valHelp": "賬面或投保重置價值，如填 500 = 5 億港元，用於計算 CVaR",
+    "f.cls": "建築用途（EU JRC 曲線）",
+    "f.clsHelp": "不同建築用途對應不同的歐盟 JRC 亞洲區洪水損毀比例",
+    "cls.comm": "商業建築（寫字樓／商場／酒店）",
+    "cls.ind": "工業／物流（廠房／碼頭／數據中心）",
+    "cls.res": "住宅物業（屋苑／住宅大廈）",
+    "wb.mapHint": "點擊地圖任意位置自動填入座標並實時測算",
+    "kpi.risk": "綜合氣候風險",
+    "kpi.cvar": "預期年化損失 (CVaR)",
+    "wb.report": "匯出 IFRS S2 報告",
+    "batch.title": "資產組合批量評估",
+    "batch.idle": "請先下載標準 CSV 範本填入資產，或一鍵試算 5 項香港示範資產。",
+    "batch.tpl": "下載 CSV 範本",
+    "batch.sample": "試算 5 項香港資產",
+    "batch.upload": "上載 CSV",
+    "batch.export": "匯出結果",
+    "batch.guideTitle": "CSV 表格須包含以下 5 欄（按順序，第一行為標題列）：",
+    "bg.name": "資產名稱（例如：中環寫字樓）",
+    "bg.lat": "十進制緯度（例如：22.2855）",
+    "bg.lng": "十進制經度（例如：114.1581）",
+    "bg.val": "資產估值／百萬港元（例如：500）",
+    "bg.cls": "用途：commercial / industrial / residential",
+    "bt.name": "資產",
+    "bt.elev": "海拔",
+    "bt.score": "風險評分",
+    "bt.cvar": "預期年化損失 (CVaR)",
+    "modal.reportTitle": "氣候物理風險評估報告底稿",
+    "modal.close": "關閉",
+    "modal.print": "列印／匯出 PDF",
+    "modal.contactTitle": "預約機構示範",
+    "modal.submit": "提交預約",
+    "modal.ok": "✓ 已收到預約申請，我們會盡快與您聯絡。",
+    "ph.name": "姓名與職位",
+    "ph.nameEx": "例如：陳總監（ESG 負責人）",
+    "ph.org": "公司／機構名稱",
+    "ph.orgEx": "例如：香港上市公司／ESG 顧問行",
+    "ph.email": "工作電郵"
+  },
+  "zh-CN": {
     "page.title": "ClimaLens HK — 香港气候物理风险量化",
     "nav.demo": "预约演示",
     "hero.eyebrow": "ISSB IFRS S2 · HKEX 气候披露",
@@ -184,10 +274,10 @@ const I18N = {
 };
 
 const state = {
-  lang: "zh",
+  lang: "zh-HK", // Default to Hong Kong Traditional Chinese; user can switch freely among 繁 / 简 / EN
   mode: "single",
   presetKey: "central",
-  name: PRESETS.central.name,
+  name: PRESETS.central["zh-HK"],
   lat: PRESETS.central.lat,
   lng: PRESETS.central.lng,
   value: PRESETS.central.value,
@@ -257,6 +347,15 @@ async function fetchLiveData(lat, lng) {
   return { elevationM, latencyMs: Math.max(1, Math.round(performance.now() - t0)), ...cmip };
 }
 
+function getTierText(level) {
+  const mapTier = {
+    "zh-HK": { low: "低風險", med: "中風險", high: "高風險" },
+    "zh-CN": { low: "低风险", med: "中风险", high: "高风险" },
+    en:      { low: "Low",    med: "Moderate", high: "High" }
+  };
+  return mapTier[state.lang][level];
+}
+
 function evaluate(live, { value, assetClass, scenario, year }) {
   const sc = SCENARIO_SCALE[scenario];
   const yMult = YEAR_SCALE[year];
@@ -285,9 +384,8 @@ function evaluate(live, { value, assetClass, scenario, year }) {
   const eal = +(value * totalRate).toFixed(2);
   const lossPct = +(totalRate * 100).toFixed(2);
 
-  let level = "low", levelText = state.lang === "zh" ? "低风险" : "Low";
-  if (overall >= 70) { level = "high"; levelText = state.lang === "zh" ? "高风险" : "High"; }
-  else if (overall >= 45) { level = "med"; levelText = state.lang === "zh" ? "中风险" : "Moderate"; }
+  const level = overall >= 70 ? "high" : overall >= 45 ? "med" : "low";
+  const levelText = getTierText(level);
 
   return { live, slrM, floodDepthM, jrcRatio, hotDays, hotDelta, rainP99, rainPct, overall, level, levelText, eal, lossPct, scores: { typhoon, flood, surge, heat, landslide } };
 }
@@ -302,7 +400,8 @@ function initMap() {
     state.presetKey = null;
     state.lat = +e.latlng.lat.toFixed(4);
     state.lng = +e.latlng.lng.toFixed(4);
-    state.name = state.lang === "zh" ? `自定义位置 (${state.lat}°N, ${state.lng}°E)` : `Custom Point (${state.lat}°N, ${state.lng}°E)`;
+    const prefix = state.lang === "zh-HK" ? "自訂位置" : state.lang === "zh-CN" ? "自定义位置" : "Custom Point";
+    state.name = `${prefix} (${state.lat}°N, ${state.lng}°E)`;
     document.querySelectorAll("#presetGroup .seg-btn").forEach((b) => b.classList.remove("active"));
     syncInputs();
     runAssessment();
@@ -311,9 +410,12 @@ function initMap() {
 
 function renderChart(scores) {
   const ctx = document.getElementById("riskChart").getContext("2d");
-  const labels = state.lang === "zh"
-    ? ["台风风害", "暴雨内涝", "风暴潮", "极端高温", "边坡滑坡"]
-    : ["Typhoon", "Rainfall", "Storm Surge", "Heat Stress", "Landslide"];
+  const labelMap = {
+    "zh-HK": ["颱風風害", "暴雨內澇", "風暴潮", "極端高溫", "山泥傾瀉"],
+    "zh-CN": ["台风风害", "暴雨内涝", "风暴潮", "极端高温", "边坡滑坡"],
+    en:      ["Typhoon", "Rainfall", "Storm Surge", "Heat Stress", "Landslide"]
+  };
+  const labels = labelMap[state.lang];
   const vals = [scores.typhoon, scores.flood, scores.surge, scores.heat, scores.landslide];
   const colors = vals.map((v) => (v >= 70 ? "#b91c1c" : v >= 45 ? "#d97706" : "#059669"));
 
@@ -393,14 +495,14 @@ async function runBatch(items) {
   tbody.innerHTML = "";
   batchResults = [];
   document.getElementById("exportBatchCsvBtn").disabled = true;
-  statusEl.textContent = state.lang === "zh" ? "正在实时计算..." : "Running live scoring...";
+  statusEl.textContent = state.lang === "zh-HK" ? "正在實時計算..." : state.lang === "zh-CN" ? "正在实时计算..." : "Running live scoring...";
 
   let totalCvar = 0;
   for (const item of items) {
     const live = await fetchLiveData(item.lat, item.lng);
     const res = evaluate(live, { value: item.value, assetClass: item.assetClass || "commercial", scenario: state.scenario, year: state.year });
     totalCvar += res.eal;
-    const label = state.lang === "zh" ? item.name : (item.nameEn || item.name);
+    const label = item[state.lang] || item.name || item.en;
     batchResults.push({ ...item, label, res });
     const tr = document.createElement("tr");
     tr.innerHTML = `
@@ -413,14 +515,18 @@ async function runBatch(items) {
   }
   tableEl.hidden = false;
   document.getElementById("exportBatchCsvBtn").disabled = false;
-  statusEl.textContent = state.lang === "zh"
-    ? `已完成 ${items.length} 项资产评估 · 组合总 CVaR：HK$ ${totalCvar.toFixed(2)}M (${SCENARIO_SCALE[state.scenario].label} · ${state.year})`
-    : `Scored ${items.length} assets · Total CVaR: HK$ ${totalCvar.toFixed(2)}M (${SCENARIO_SCALE[state.scenario].label} · ${state.year})`;
+  const sc = SCENARIO_SCALE[state.scenario].label;
+  statusEl.textContent =
+    state.lang === "zh-HK"
+      ? `已完成 ${items.length} 項資產評估 · 組合總 CVaR：HK$ ${totalCvar.toFixed(2)}M (${sc} · ${state.year})`
+      : state.lang === "zh-CN"
+      ? `已完成 ${items.length} 项资产评估 · 组合总 CVaR：HK$ ${totalCvar.toFixed(2)}M (${sc} · ${state.year})`
+      : `Scored ${items.length} assets · Total CVaR: HK$ ${totalCvar.toFixed(2)}M (${sc} · ${state.year})`;
 }
 
 function downloadCsvTemplate() {
   const csv = "name,lat,lng,value_hkd_m,asset_class\n" +
-    SAMPLE_PORTFOLIO.map((x) => `"${state.lang === "zh" ? x.name : x.nameEn}",${x.lat},${x.lng},${x.value},${x.assetClass}`).join("\n");
+    SAMPLE_PORTFOLIO.map((x) => `"${x[state.lang]}",${x.lat},${x.lng},${x.value},${x.assetClass}`).join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
   a.download = "climalens_hk_template.csv";
@@ -432,54 +538,87 @@ function openReport() {
   const r = latestResult;
   const sc = SCENARIO_SCALE[state.scenario].label;
   const today = new Date().toISOString().slice(0, 10);
-  const isEn = state.lang === "en";
-  const clsZh = { commercial: "商业建筑", industrial: "工业/物流", residential: "住宅物业" }[state.assetClass] || state.assetClass;
 
-  document.getElementById("reportContent").innerHTML = isEn ? `
-    <div class="report-section">
-      <h4>1. Asset &amp; Scenario</h4>
-      <table class="clean-table">
-        <tr><th>Asset</th><td>${state.name}</td><th>Date</th><td>${today}</td></tr>
-        <tr><th>Coordinates</th><td>${state.lat.toFixed(4)}°N, ${state.lng.toFixed(4)}°E</td><th>Elevation (DEM)</th><td>${r.live.elevationM} m</td></tr>
-        <tr><th>Pathway</th><td>${sc} (${state.year})</td><th>Valuation</th><td>HK$ ${state.value}M (${state.assetClass})</td></tr>
-      </table>
-    </div>
-    <div class="report-section">
-      <h4>2. Verified Physical Metrics &amp; CVaR</h4>
-      <table class="clean-table">
-        <thead><tr><th>Metric</th><th>Result</th><th>Source</th></tr></thead>
-        <tbody>
-          <tr><td>Very Hot Days (≥33°C)</td><td><strong>${r.hotDays} d/yr</strong> (+${r.hotDelta}d)</td><td>CMIP6 EC_Earth3P_HR</td></tr>
-          <tr><td>Extreme Rainfall (P99)</td><td><strong>${r.rainP99} mm/d</strong> (+${r.rainPct}%)</td><td>CMIP6 EC_Earth3P_HR</td></tr>
-          <tr><td>100-yr Flood Depth</td><td><strong>${r.floodDepthM} m</strong> (SLR +${r.slrM}m)</td><td>Copernicus DEM + IPCC AR6</td></tr>
-          <tr><td>EU JRC Damage Ratio</td><td><strong>${(r.jrcRatio * 100).toFixed(1)}%</strong></td><td>Huizinga et al. (2017)</td></tr>
-          <tr><td>Expected Annual Loss</td><td><strong>HK$ ${r.eal}M</strong> (${r.lossPct}%)</td><td>Composite Risk: ${r.overall}/100</td></tr>
-        </tbody>
-      </table>
-    </div>
-  ` : `
-    <div class="report-section">
-      <h4>1. 资产与情景信息</h4>
-      <table class="clean-table">
-        <tr><th>资产名称</th><td>${state.name}</td><th>评估日期</th><td>${today}</td></tr>
-        <tr><th>地理坐标</th><td>${state.lat.toFixed(4)}°N, ${state.lng.toFixed(4)}°E</td><th>地表海拔 (DEM)</th><td>${r.live.elevationM} 米</td></tr>
-        <tr><th>气候情景</th><td>${sc} (${state.year} 年)</td><th>资产估值</th><td>HK$ ${state.value}M (${clsZh})</td></tr>
-      </table>
-    </div>
-    <div class="report-section">
-      <h4>2. 实时物理指标与财务影响（CVaR）</h4>
-      <table class="clean-table">
-        <thead><tr><th>核心指标</th><th>计算结果</th><th>数据 / 文献来源</th></tr></thead>
-        <tbody>
-          <tr><td>酷热日数（≥33°C）</td><td><strong>${r.hotDays} 天/年</strong> (+${r.hotDelta} 天)</td><td>CMIP6 EC_Earth3P_HR</td></tr>
-          <tr><td>极端日降水（P99）</td><td><strong>${r.rainP99} mm/日</strong> (+${r.rainPct}%)</td><td>CMIP6 EC_Earth3P_HR</td></tr>
-          <tr><td>百年风暴潮淹没水深</td><td><strong>${r.floodDepthM} 米</strong> (SLR +${r.slrM}m)</td><td>Copernicus DEM + IPCC AR6</td></tr>
-          <tr><td>EU JRC 建筑损毁率</td><td><strong>${(r.jrcRatio * 100).toFixed(1)}%</strong></td><td>Huizinga et al. (2017)</td></tr>
-          <tr><td>预期年化损失 (CVaR)</td><td><strong>HK$ ${r.eal}M</strong> (${r.lossPct}%)</td><td>综合评分：${r.overall}/100</td></tr>
-        </tbody>
-      </table>
-    </div>
-  `;
+  const clsLabels = {
+    "zh-HK": { commercial: "商業建築", industrial: "工業／物流", residential: "住宅物業" },
+    "zh-CN": { commercial: "商业建筑", industrial: "工业/物流", residential: "住宅物业" },
+    en:      { commercial: "Commercial", industrial: "Industrial", residential: "Residential" }
+  };
+  const clsName = clsLabels[state.lang][state.assetClass] || state.assetClass;
+
+  const htmlByLang = {
+    "zh-HK": `
+      <div class="report-section">
+        <h4>1. 資產與情景資料</h4>
+        <table class="clean-table">
+          <tr><th>資產名稱</th><td>${state.name}</td><th>評估日期</th><td>${today}</td></tr>
+          <tr><th>地理座標</th><td>${state.lat.toFixed(4)}°N, ${state.lng.toFixed(4)}°E</td><th>地表海拔 (DEM)</th><td>${r.live.elevationM} 米</td></tr>
+          <tr><th>氣候情景</th><td>${sc} (${state.year} 年)</td><th>資產估值</th><td>HK$ ${state.value}M (${clsName})</td></tr>
+        </table>
+      </div>
+      <div class="report-section">
+        <h4>2. 實時物理指標與財務影響（CVaR）</h4>
+        <table class="clean-table">
+          <thead><tr><th>核心指標</th><th>計算結果</th><th>數據／文獻來源</th></tr></thead>
+          <tbody>
+            <tr><td>酷熱天氣日數（≥33°C）</td><td><strong>${r.hotDays} 日／年</strong> (+${r.hotDelta} 日)</td><td>CMIP6 EC_Earth3P_HR</td></tr>
+            <tr><td>極端日降水量（P99）</td><td><strong>${r.rainP99} mm／日</strong> (+${r.rainPct}%)</td><td>CMIP6 EC_Earth3P_HR</td></tr>
+            <tr><td>百年風暴潮淹沒水深</td><td><strong>${r.floodDepthM} 米</strong> (SLR +${r.slrM}m)</td><td>Copernicus DEM + IPCC AR6</td></tr>
+            <tr><td>EU JRC 建築損毀率</td><td><strong>${(r.jrcRatio * 100).toFixed(1)}%</strong></td><td>Huizinga et al. (2017)</td></tr>
+            <tr><td>預期年化損失 (CVaR)</td><td><strong>HK$ ${r.eal}M</strong> (${r.lossPct}%)</td><td>綜合評分：${r.overall}/100</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    "zh-CN": `
+      <div class="report-section">
+        <h4>1. 资产与情景信息</h4>
+        <table class="clean-table">
+          <tr><th>资产名称</th><td>${state.name}</td><th>评估日期</th><td>${today}</td></tr>
+          <tr><th>地理坐标</th><td>${state.lat.toFixed(4)}°N, ${state.lng.toFixed(4)}°E</td><th>地表海拔 (DEM)</th><td>${r.live.elevationM} 米</td></tr>
+          <tr><th>气候情景</th><td>${sc} (${state.year} 年)</td><th>资产估值</th><td>HK$ ${state.value}M (${clsName})</td></tr>
+        </table>
+      </div>
+      <div class="report-section">
+        <h4>2. 实时物理指标与财务影响（CVaR）</h4>
+        <table class="clean-table">
+          <thead><tr><th>核心指标</th><th>计算结果</th><th>数据 / 文献来源</th></tr></thead>
+          <tbody>
+            <tr><td>酷热日数（≥33°C）</td><td><strong>${r.hotDays} 天/年</strong> (+${r.hotDelta} 天)</td><td>CMIP6 EC_Earth3P_HR</td></tr>
+            <tr><td>极端日降水（P99）</td><td><strong>${r.rainP99} mm/日</strong> (+${r.rainPct}%)</td><td>CMIP6 EC_Earth3P_HR</td></tr>
+            <tr><td>百年风暴潮淹没水深</td><td><strong>${r.floodDepthM} 米</strong> (SLR +${r.slrM}m)</td><td>Copernicus DEM + IPCC AR6</td></tr>
+            <tr><td>EU JRC 建筑损毁率</td><td><strong>${(r.jrcRatio * 100).toFixed(1)}%</strong></td><td>Huizinga et al. (2017)</td></tr>
+            <tr><td>预期年化损失 (CVaR)</td><td><strong>HK$ ${r.eal}M</strong> (${r.lossPct}%)</td><td>综合评分：${r.overall}/100</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    en: `
+      <div class="report-section">
+        <h4>1. Asset &amp; Scenario</h4>
+        <table class="clean-table">
+          <tr><th>Asset</th><td>${state.name}</td><th>Date</th><td>${today}</td></tr>
+          <tr><th>Coordinates</th><td>${state.lat.toFixed(4)}°N, ${state.lng.toFixed(4)}°E</td><th>Elevation (DEM)</th><td>${r.live.elevationM} m</td></tr>
+          <tr><th>Pathway</th><td>${sc} (${state.year})</td><th>Valuation</th><td>HK$ ${state.value}M (${clsName})</td></tr>
+        </table>
+      </div>
+      <div class="report-section">
+        <h4>2. Verified Physical Metrics &amp; CVaR</h4>
+        <table class="clean-table">
+          <thead><tr><th>Metric</th><th>Result</th><th>Source</th></tr></thead>
+          <tbody>
+            <tr><td>Very Hot Days (≥33°C)</td><td><strong>${r.hotDays} d/yr</strong> (+${r.hotDelta}d)</td><td>CMIP6 EC_Earth3P_HR</td></tr>
+            <tr><td>Extreme Rainfall (P99)</td><td><strong>${r.rainP99} mm/d</strong> (+${r.rainPct}%)</td><td>CMIP6 EC_Earth3P_HR</td></tr>
+            <tr><td>100-yr Flood Depth</td><td><strong>${r.floodDepthM} m</strong> (SLR +${r.slrM}m)</td><td>Copernicus DEM + IPCC AR6</td></tr>
+            <tr><td>EU JRC Damage Ratio</td><td><strong>${(r.jrcRatio * 100).toFixed(1)}%</strong></td><td>Huizinga et al. (2017)</td></tr>
+            <tr><td>Expected Annual Loss</td><td><strong>HK$ ${r.eal}M</strong> (${r.lossPct}%)</td><td>Composite Risk: ${r.overall}/100</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `
+  };
+
+  document.getElementById("reportContent").innerHTML = htmlByLang[state.lang];
   const m = document.getElementById("reportModal");
   m.classList.add("open");
   m.setAttribute("aria-hidden", "false");
@@ -492,9 +631,13 @@ function updateCustomBtnLabel() {
 
 function applyLang() {
   const dict = I18N[state.lang];
-  document.documentElement.lang = state.lang === "zh" ? "zh-HK" : "en";
+  document.documentElement.lang = state.lang;
   document.title = dict["page.title"];
-  document.getElementById("langToggle").textContent = state.lang === "zh" ? "EN" : "中文";
+
+  document.querySelectorAll("#langSwitch .lang-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.lang === state.lang);
+  });
+
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const k = el.getAttribute("data-i18n");
     if (dict[k]) el.innerHTML = dict[k];
@@ -505,7 +648,7 @@ function applyLang() {
   document.getElementById("cOrg").placeholder = dict["ph.orgEx"];
 
   if (state.presetKey && PRESETS[state.presetKey]) {
-    state.name = state.lang === "zh" ? PRESETS[state.presetKey].name : PRESETS[state.presetKey].nameEn;
+    state.name = PRESETS[state.presetKey][state.lang];
     syncInputs();
   }
   if (latestResult) renderResult(evaluate(latestResult.live, state));
@@ -517,13 +660,20 @@ document.addEventListener("DOMContentLoaded", () => {
   applyLang();
   runAssessment();
 
+  document.querySelectorAll("#langSwitch .lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.lang = btn.dataset.lang;
+      applyLang();
+    });
+  });
+
   document.querySelectorAll("#presetGroup .seg-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#presetGroup .seg-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       const p = PRESETS[btn.dataset.preset];
       state.presetKey = btn.dataset.preset;
-      state.name = state.lang === "zh" ? p.name : p.nameEn;
+      state.name = p[state.lang];
       state.lat = p.lat; state.lng = p.lng; state.value = p.value; state.assetClass = p.assetClass;
       syncInputs();
       runAssessment();
@@ -630,10 +780,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
   ["reportModal", "contactModal"].forEach((id) => {
     document.getElementById(id).addEventListener("click", (e) => { if (e.target.id === id) closeModal(id); });
-  });
-
-  document.getElementById("langToggle").addEventListener("click", () => {
-    state.lang = state.lang === "zh" ? "en" : "zh";
-    applyLang();
   });
 });
