@@ -1,8 +1,8 @@
-# ClimaLens HK (`v1.0.0`)
+# ClimaLens HK (`v1.1.0-alpha`)
 
 **Asset-Level Physical Climate Risk & ISSB IFRS S2 Disclosure Platform for Hong Kong & the Greater Bay Area.**
 
-> Version: **v1.0.0** (Interactive MVP Prototype)
+> Version: **v1.1.0-alpha** (Frontend MVP + Auditable FastAPI Backend Scaffold)
 
 ## Overview
 

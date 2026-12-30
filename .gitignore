@@ -3,3 +3,16 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# Python & local geospatial datasets
+__pycache__/
+*.pyc
+.venv/
+venv/
+backend/data/*.tif
+backend/data/*.tiff
+backend/data/*.nc
+backend/data/*.parquet
+backend/data/*.geojson
+backend/data/*.shp
+
